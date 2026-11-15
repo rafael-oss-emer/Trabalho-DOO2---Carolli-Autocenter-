@@ -52,28 +52,105 @@ public class ProdutoDAO implements IProdutoDAO{
     }
 
     @Override
-    public Produto buscar(String nome) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public Produto buscar(int larguraBanda, int alturaLateral, char construcao, int diametroInterno) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public Produto buscar(String NOME) {
+        Connection conn = Conexao.conectar();
+        String sql = "SELECT * FROM produtos WHERE nome = ?;";
+        PreparedStatement pstmt;
+        Produto p = null;
+        
+        try {
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, NOME);
+            ResultSet resultado = pstmt.executeQuery();
+            
+           while(resultado.next()){
+                int idProd = resultado.getInt("id");
+                String nomeProd = resultado.getString("nome");
+                String tamanhoProd = resultado.getString("tamanho");
+                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
+                p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
+           }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }finally{
+            conn = Conexao.desconectar();
+        }
+        return p;
     }
 
     @Override
     public Produto buscar(int codigo) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Connection conn = Conexao.conectar();
+        String sql = "SELECT * FROM produtos WHERE id = ?;";
+        PreparedStatement pstmt;
+        Produto p = null;
+        
+        try {
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, codigo);
+            ResultSet resultado = pstmt.executeQuery();
+            
+           while(resultado.next()){
+                int idProd = resultado.getInt("id");
+                String nomeProd = resultado.getString("nome");
+                String tamanhoProd = resultado.getString("tamanho");
+                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
+                p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
+           }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }finally{
+            conn = Conexao.desconectar();
+        }
+        return p;
     }
 
     @Override
-    public Produto buscar(float valorMin, float ValorMax) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public Produto buscar(float valorMin, float valorMax) {
+        Connection conn = Conexao.conectar();
+        String sql = "SELECT * FROM produtos WHERE valor >= ? AND valor <= ?;";
+        PreparedStatement pstmt;
+        Produto p = null;
+        
+        try {
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, ""+valorMin);
+            pstmt.setString(2, ""+valorMax);
+            ResultSet resultado = pstmt.executeQuery();
+            
+           while(resultado.next()){
+                int idProd = resultado.getInt("id");
+                String nomeProd = resultado.getString("nome");
+                String tamanhoProd = resultado.getString("tamanho");
+                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
+                p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
+           }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }finally{
+            conn = Conexao.desconectar();
+        }
+        return p;
     }
 
     @Override
     public boolean apagar(Produto p) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Connection conn = Conexao.conectar();
+        String sql = "DELETE FROM produtos WHERE id = ?;";
+        PreparedStatement pstmt;
+        
+        try {
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, String.valueOf(p.getId()));
+            pstmt.execute();
+            p.setId(0);
+            return true;
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            return false;
+        }finally{
+            conn = Conexao.desconectar();
+        }
     }
 
     @Override
@@ -87,11 +164,11 @@ public class ProdutoDAO implements IProdutoDAO{
             ResultSet resultado = stmt.executeQuery(sql);
             
             while(resultado.next()){
-                int id = resultado.getInt("id");
-                String nome = resultado.getString("nome");
-                String tamanho = resultado.getString("tamanho");
-                float valor = resultado.getInt("valor")/100; // converte para ter os centavos
-                Produto p = new Produto(id,nome,tamanho,valor);
+                int idProd = resultado.getInt("id");
+                String nomeProd = resultado.getString("nome");
+                String tamanhoProd = resultado.getString("tamanho");
+                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
+                Produto p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
                 this.listaProdutos.add(p);
             }
         } catch (SQLException ex) {
@@ -102,8 +179,4 @@ public class ProdutoDAO implements IProdutoDAO{
         return this.listaProdutos;
     }
     
-    
-    
-    
-   
 }

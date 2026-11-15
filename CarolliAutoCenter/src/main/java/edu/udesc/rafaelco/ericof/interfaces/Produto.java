@@ -36,6 +36,22 @@ class Produto {
     public float getValor() {
         return valor;
     }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setTamanho(String tamanho) {
+        this.tamanho = tamanho;
+    }
+
+    public void setValor(float valor) {
+        this.valor = valor;
+    }
     
      
     

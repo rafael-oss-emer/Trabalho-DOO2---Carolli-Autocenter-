@@ -16,14 +16,10 @@ public interface IProdutoDAO {
     //fazer uma sobrecarga no método buscar para ter várias formas de buscar os produtos
     Produto buscar(String nome);
     
-    //enum de contruçao pode ser R,D,-,B
-    // altura lateral é descrita em porcentagem ex: 175/65R14 onde 65 é 65%*175
-    // 14 é o raio
-    Produto buscar(int larguraBanda, int alturaLateral, char construcao, int diametroInterno);
-    
+        
     Produto buscar(int codigo);
     
-    Produto buscar(float valorMin, float ValorMax);
+    Produto buscar(float valorMin, float valorMax);
     
     boolean apagar(Produto p);
     
