@@ -9,5 +9,8 @@ package edu.udesc.rafaelco.ericof.modelo;
  * @author ossem
  */
 public class Produto {
+
+    public Produto(int id, String nome, String tamanho, float valor) {
+    }
     
 }

@@ -9,5 +9,34 @@ package edu.udesc.rafaelco.ericof.interfaces;
  * @author ossem
  */
 class Produto {
+    private int id;
+    private String nome;
+    private String tamanho;
+    private float valor = 0.00f;
+
+    public Produto(int id, String nome, String tamanho, float valor) {
+        this.id = id;
+        this.nome = nome;
+        this.tamanho = tamanho;
+        this.valor = valor;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getTamanho() {
+        return tamanho;
+    }
+
+    public float getValor() {
+        return valor;
+    }
+    
+     
     
 }

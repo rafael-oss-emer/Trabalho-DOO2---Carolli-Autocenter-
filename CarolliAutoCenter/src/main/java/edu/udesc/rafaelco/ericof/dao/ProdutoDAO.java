@@ -7,7 +7,11 @@ package edu.udesc.rafaelco.ericof.dao;
 import edu.udesc.rafaelco.ericof.interfaces.IProdutoDAO;
 import edu.udesc.rafaelco.ericof.modelo.Produto;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -15,7 +19,33 @@ import java.util.List;
  * @author ossem
  */
 public class ProdutoDAO implements IProdutoDAO{
+    
+    private List<Produto> listaProdutos = new ArrayList();
+    
+    private void criarTabela(){
+        Connection conn = Conexao.conectar();
+        String sql= "CREATE TABLE IF NOT EXISTS produtos("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nome VARCHAR(100),"
+                + "tamanho VARCHAR(15), "
+                + "valor INTEGER" //precisa sempre dividir por 100 e multiplicar por 100 quando mexer com valor
+                + ");";
 
+        Statement stmt = null;
+        try{
+            stmt = conn.createStatement();
+            stmt.execute(sql);
+        }catch(Exception ex){
+            ex.printStackTrace();  
+        }finally{
+            conn = Conexao.desconectar();
+        }
+    }
+    
+    public ProdutoDAO(){
+        criarTabela();
+    }
+    
     @Override
     public boolean cadastrarProduto(Produto p) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
@@ -48,31 +78,32 @@ public class ProdutoDAO implements IProdutoDAO{
 
     @Override
     public List<Produto> buscarTodosProdutos() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-    
-    //criar tabela
-    public boolean criarTabela(){
         Connection conn = Conexao.conectar();
-        String sql= "CREATE TABLE IF NOT EXISTS produtos("
-                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + "nome VARCHAR(100),"
-                + "tamanho VARCHAR(15), "
-                + "valor INTEGER"
-                + ");";
+        String sql = "SELECT * FROM produtos;";
+        Statement stmt;
         
-        Statement stmt = null;
-        try{
+        try {
             stmt = conn.createStatement();
-            stmt.execute(sql);
-        }catch(Exception e){
-            e.printStackTrace();
-            return false;   
+            ResultSet resultado = stmt.executeQuery(sql);
+            
+            while(resultado.next()){
+                int id = resultado.getInt("id");
+                String nome = resultado.getString("nome");
+                String tamanho = resultado.getString("tamanho");
+                float valor = resultado.getInt("valor")/100; // converte para ter os centavos
+                Produto p = new Produto(id,nome,tamanho,valor);
+                this.listaProdutos.add(p);
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
         }finally{
             conn = Conexao.desconectar();
         }
-        return true;
+        return this.listaProdutos;
     }
+    
+    
+    
     
    
 }
