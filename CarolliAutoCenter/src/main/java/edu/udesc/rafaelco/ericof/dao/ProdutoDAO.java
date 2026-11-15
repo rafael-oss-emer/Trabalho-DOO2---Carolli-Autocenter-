@@ -48,7 +48,32 @@ public class ProdutoDAO implements IProdutoDAO{
     
     @Override
     public boolean cadastrarProduto(Produto p) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Connection conn = Conexao.conectar();
+        
+        String sql = "INSERT INTO produtos (nome,tamanho,valor) VALUES(?, ?, ?);";
+        PreparedStatement pstmt;
+        
+        try {
+            pstmt = conn.prepareStatement(sql);
+            
+            pstmt.setString(1,p.getNome());
+            pstmt.setString(2,p.getTamanho());
+            pstmt.setFloat(3,p.getValor());
+            
+            pstmt.execute();
+            
+            final ResultSet resultado = pstmt.getGeneratedKeys();
+            if(resultado.next()){
+                int id = resultado.getInt(1);
+                p.setId(id);
+            }
+            return true;
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            return false;
+        }finally{
+            conn = Conexao.desconectar();
+        }
     }
 
     @Override
