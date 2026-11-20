@@ -93,7 +93,11 @@ public class ProdutoDAO implements IProdutoDAO{
                 String nomeProd = resultado.getString("nome");
                 String tamanhoProd = resultado.getString("tamanho");
                 float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
-                p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
+                p = new Produto(idProd,nomeProd,tamanhoProd,
+                    "" /* descricao temporaria */,
+                    "" /* categoria temporaria */,
+                    0 /* quantidade temporaria */,
+                    valorProd);
            }
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -120,7 +124,11 @@ public class ProdutoDAO implements IProdutoDAO{
                 String nomeProd = resultado.getString("nome");
                 String tamanhoProd = resultado.getString("tamanho");
                 float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
-                p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
+                p = new Produto(idProd,nomeProd,tamanhoProd,
+                    "" /* descricao temporaria */,
+                    "" /* categoria temporaria */,
+                    0 /* quantidade temporaria */,
+                    valorProd);
            }
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -148,7 +156,11 @@ public class ProdutoDAO implements IProdutoDAO{
                 String nomeProd = resultado.getString("nome");
                 String tamanhoProd = resultado.getString("tamanho");
                 float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
-                p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
+                p = new Produto(idProd,nomeProd,tamanhoProd,
+                    "" /* descricao temporaria */,
+                    "" /* categoria temporaria */,
+                    0 /* quantidade temporaria */
+                    ,valorProd);
            }
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -193,7 +205,11 @@ public class ProdutoDAO implements IProdutoDAO{
                 String nomeProd = resultado.getString("nome");
                 String tamanhoProd = resultado.getString("tamanho");
                 float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
-                Produto p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
+                Produto p = new Produto(idProd,nomeProd,tamanhoProd,
+                    "" /* descricao temporaria */,
+                    "" /* categoria temporaria */,
+                    0 /* quantidade temporaria */,
+                    valorProd);
                 this.listaProdutos.add(p);
             }
         } catch (SQLException ex) {
