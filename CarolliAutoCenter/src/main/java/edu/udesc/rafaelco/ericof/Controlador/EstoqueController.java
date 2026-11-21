@@ -81,16 +81,6 @@ public class EstoqueController extends ProdutoController {
         
         ArrayList<Produto> produtos = new ArrayList(dao.buscarTodosProdutos());
         
-        produtos.add(new Produto(
-             1, "Pneu Michelin", "R15", "Pneu para carro",
-            "Pneus", 10, 350.00f
-            ));
-            
-        produtos.add(new Produto(
-            2, "Câmara de Ar", "R14", "Câmara para pneu",
-            "Câmaras de Ar", 5, 45.00f
-            ));
-        
         filtrarProdutos(produtos);
         ordenarProdutos(produtos);
         
