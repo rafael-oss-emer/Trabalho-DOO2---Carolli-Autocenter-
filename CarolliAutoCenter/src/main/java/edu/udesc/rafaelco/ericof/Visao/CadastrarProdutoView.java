@@ -69,7 +69,7 @@ public class CadastrarProdutoView extends javax.swing.JFrame {
         TXT_Nome.setText("");
         TXT_Preco.setText("");
         TXT_tamanho.setText("");
-        CB_Categoria.setSelectedIndex(-1);
+        CB_Categoria.setSelectedIndex(0);
         SP_Quantidade.setValue(0);
         
     }

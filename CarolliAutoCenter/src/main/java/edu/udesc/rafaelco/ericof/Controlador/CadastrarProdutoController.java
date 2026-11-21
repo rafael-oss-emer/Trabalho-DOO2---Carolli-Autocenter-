@@ -71,6 +71,8 @@ public class CadastrarProdutoController extends ProdutoController{
            
            //ataulizar
            
+           dao.atualizarProduto(produto);
+           
            view.mostrarMensagem("Atualizado com Sucesso!");
         }
         

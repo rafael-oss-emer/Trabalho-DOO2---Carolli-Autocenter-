@@ -8,6 +8,9 @@ import edu.udesc.rafaelco.ericof.Visao.CadastrarProdutoView;
 import edu.udesc.rafaelco.ericof.Visao.EstoqueView;
 import edu.udesc.rafaelco.ericof.interfaces.IProdutoDAO;
 import edu.udesc.rafaelco.ericof.modelo.Produto;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 /**
  *
@@ -22,7 +25,8 @@ public class EstoqueController extends ProdutoController {
         this.view=view;
         
         ativarAcoes();
-        
+        view.popularCategoria();
+        view.popularOrdenacao();
     }
  
     @Override
@@ -73,12 +77,78 @@ public class EstoqueController extends ProdutoController {
     }
 
     private void acaoAtualizarTabela() {
-        //atuliazr a tabela com base nos fatores selecionados, seja nome filtro ou ordem
-        //usar sitch case
+        //atulizar a tabela com base nos fatores selecionados, filtro ou ordem
         
-  
+        ArrayList<Produto> produtos = new ArrayList(dao.buscarTodosProdutos());
+        
+        produtos.add(new Produto(
+             1, "Pneu Michelin", "R15", "Pneu para carro",
+            "Pneus", 10, 350.00f
+            ));
+            
+        produtos.add(new Produto(
+            2, "Câmara de Ar", "R14", "Câmara para pneu",
+            "Câmaras de Ar", 5, 45.00f
+            ));
+        
+        filtrarProdutos(produtos);
+        ordenarProdutos(produtos);
+        
+        view.limparTabela();
+        
+        for(Produto p: produtos){
+            
+            Object[] linha={
+                p.getId(),
+                p.getNome(),
+                p.getCategoria(),
+                p.getTamanho(),
+                p.getValor(),
+                p.getQuantidade()
+            };
+            
+            view.addLinha(linha);
+        }
+        
         
         }
+
+    private void filtrarProdutos(ArrayList<Produto> produtos) {
+        
+        String categoria = view.getCategoria();
+        
+        if(categoria==null||categoria.equals("Todas"))
+            return;
+        
+        produtos.removeIf(produto -> !categoria.equalsIgnoreCase(produto.getCategoria()));
+       
+    }
+    
+    private void ordenarProdutos(ArrayList<Produto> produtos) {
+        
+        switch (view.getFiltro()) {
+            case 0:
+                produtos.sort(Comparator.comparingInt(Produto::getId));
+                break;
+            
+            case 1:
+                Collections.sort(produtos);
+                break;
+                
+            case 2:
+                produtos.sort(Comparator.comparingDouble(Produto::getValor).reversed());
+                break;
+            
+            case 3:
+                produtos.sort(Comparator.comparingDouble(Produto::getValor));
+                break;
+        
+            case 4:
+                produtos.sort(Comparator.comparingInt(Produto::getQuantidade));
+                break;
+        }
+        
+    }
 
     private void acaoExcluir() {
         //exclur item
@@ -91,10 +161,34 @@ public class EstoqueController extends ProdutoController {
 
     private void acaoPesquisar() {
         //pesquisar no banco.
+        
+        Produto p = dao.buscar(view.getNomeProduto());
+        
+        view.limparTabela();
+        
+        if (p == null) {
+            view.mostrarMensagem("Produto não encontrado!");
+            return;
+        }
+        
+        Object[] linha = {
+                p.getId(),
+                p.getNome(),
+                p.getCategoria(),
+                p.getTamanho(),
+                p.getValor(),
+                p.getQuantidade()
+        };
+        
+        view.addLinha(linha);
+                
+        
+        
     }
     
     @Override
     public void ficarVisivel() {
         view.setVisible(true);
     }
+
 }

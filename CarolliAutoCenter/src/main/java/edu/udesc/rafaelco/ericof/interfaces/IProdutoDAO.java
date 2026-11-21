@@ -24,4 +24,6 @@ public interface IProdutoDAO {
     boolean apagar(Produto p);
     
     List<Produto> buscarTodosProdutos();
+    
+    boolean atualizarProduto(Produto produto);
 }

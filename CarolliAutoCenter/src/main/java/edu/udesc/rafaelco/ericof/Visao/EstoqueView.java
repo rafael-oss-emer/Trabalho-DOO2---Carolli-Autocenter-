@@ -35,6 +35,7 @@ public class EstoqueView extends javax.swing.JFrame {
     public void popularCategoria(){
         CB_Categoria.removeAllItems();
         
+        CB_Categoria.addItem("Todas");
         CB_Categoria.addItem("Pneus");
         CB_Categoria.addItem("Câmaras de Ar");
         CB_Categoria.addItem("Acessórios");
