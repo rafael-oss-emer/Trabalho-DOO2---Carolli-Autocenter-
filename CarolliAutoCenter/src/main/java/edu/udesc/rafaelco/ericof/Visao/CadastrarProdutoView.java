@@ -4,6 +4,7 @@
  */
 package edu.udesc.rafaelco.ericof.Visao;
 
+import edu.udesc.rafaelco.ericof.modelo.Produto;
 import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
 
@@ -43,8 +44,8 @@ public class CadastrarProdutoView extends javax.swing.JFrame {
         return TXT_tamanho.getText();
     }
     
-    public String getPreco(){
-        return TXT_Preco.getText();
+    public float getPreco(){
+        return Float.parseFloat(TXT_Preco.getText());
     }
     
     public int getQuantidade(){
@@ -79,6 +80,14 @@ public class CadastrarProdutoView extends javax.swing.JFrame {
     
     public void botaoLimpar(ActionListener acao){
         BT_Limpar.addActionListener(acao);
+    }
+    
+    public void preencherCampos(Produto p){
+        TXT_Descricao.setText(p.getDescricao());
+        TXT_Nome.setText(p.getNome());
+        TXT_Preco.setText(Float.toString(p.getValor()));
+        TXT_tamanho.setText(p.getTamanho());
+        CB_Categoria.setSelectedItem(p.getCategoria());
     }
 
 
@@ -206,30 +215,6 @@ public class CadastrarProdutoView extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CadastrarProdutoView().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BT_Limpar;
