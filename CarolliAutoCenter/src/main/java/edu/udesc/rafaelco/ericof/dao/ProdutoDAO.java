@@ -20,8 +20,6 @@ import java.util.List;
  */
 public class ProdutoDAO implements IProdutoDAO{
     
-    private List<Produto> listaProdutos = new ArrayList();
-    
     private void criarTabela() {
         Connection conn = Conexao.conectar();
         String sql= "CREATE TABLE IF NOT EXISTS produtos("
@@ -31,7 +29,7 @@ public class ProdutoDAO implements IProdutoDAO{
                 + "descricao VARCHAR(200),"
                 + "categoria VARCHAR(10),"
                 + "quantidade INT,"
-                + "valor INTEGER" //precisa sempre dividir por 100 e multiplicar por 100 quando mexer com valor
+                + "valor NUMERIC(10,2)" //precisa sempre dividir por 100 e multiplicar por 100 quando mexer com valor
                 + ");";
 
         Statement stmt = null;
@@ -56,9 +54,9 @@ public class ProdutoDAO implements IProdutoDAO{
         String sql = "INSERT INTO produtos (nome,tamanho,categoria,descricao,quantidade,valor) VALUES(?, ?, ?, ?, ?, ?);";
         PreparedStatement pstmt;
         
-        try {
-            pstmt = conn.prepareStatement(sql);
-            
+        try {   
+            pstmt = conn.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS);
+        
             pstmt.setString(1,pCadastro.getNome());
             pstmt.setString(2,pCadastro.getTamanho());
             pstmt.setString(3,pCadastro.getCategoria());
@@ -101,7 +99,7 @@ public class ProdutoDAO implements IProdutoDAO{
                 String descricaoProd = resultado.getString("descricao");
                 String categoriaProd = resultado.getString("categoria");
                 int qtdProd = resultado.getInt("quantidade");
-                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
+                float valorProd = resultado.getFloat("valor"); // converte para ter os centavos
                 p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
            }
         } catch (SQLException ex) {
@@ -131,7 +129,7 @@ public class ProdutoDAO implements IProdutoDAO{
                 String descricaoProd = resultado.getString("descricao");
                 String categoriaProd = resultado.getString("categoria");
                 int qtdProd = resultado.getInt("quantidade");
-                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
+                float valorProd = resultado.getFloat("valor"); // converte para ter os centavos
                 p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
            }
         } catch (SQLException ex) {
@@ -143,7 +141,8 @@ public class ProdutoDAO implements IProdutoDAO{
     }
 
     @Override
-    public Produto buscar(float valorMin, float valorMax) {
+    public List<Produto> buscar(float valorMin, float valorMax) {
+        List<Produto> listaProdutos = new ArrayList();
         Connection conn = Conexao.conectar();
         String sql = "SELECT * FROM produtos WHERE valor >= ? AND valor <= ?;";
         PreparedStatement pstmt;
@@ -151,8 +150,8 @@ public class ProdutoDAO implements IProdutoDAO{
         
         try {
             pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, ""+valorMin);
-            pstmt.setString(2, ""+valorMax);
+            pstmt.setFloat(1,valorMin);
+            pstmt.setFloat(2,valorMax);
             ResultSet resultado = pstmt.executeQuery();
             
            while(resultado.next()){
@@ -162,15 +161,16 @@ public class ProdutoDAO implements IProdutoDAO{
                 String descricaoProd = resultado.getString("descricao");
                 String categoriaProd = resultado.getString("categoria");
                 int qtdProd = resultado.getInt("quantidade");
-                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
+                float valorProd = resultado.getFloat("valor"); // converte para ter os centavos
                 p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
+                listaProdutos.add(p);
            }
         } catch (SQLException ex) {
             ex.printStackTrace();
         }finally{
             conn = Conexao.desconectar();
         }
-        return p;
+        return listaProdutos;
     }
 
     @Override
@@ -181,7 +181,7 @@ public class ProdutoDAO implements IProdutoDAO{
         
         try {
             pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, String.valueOf(pBusca.getId()));
+            pstmt.setInt(1,pBusca.getId() );
             pstmt.execute();
             pBusca.setId(0);
             return true;
@@ -195,6 +195,7 @@ public class ProdutoDAO implements IProdutoDAO{
 
     @Override
     public List<Produto> buscarTodosProdutos() {
+        List<Produto> listaProdutos = new ArrayList();
         Connection conn = Conexao.conectar();
         String sql = "SELECT * FROM produtos;";
         Statement stmt;
@@ -210,16 +211,16 @@ public class ProdutoDAO implements IProdutoDAO{
                 String descricaoProd = resultado.getString("descricao");
                 String categoriaProd = resultado.getString("categoria");
                 int qtdProd = resultado.getInt("quantidade");
-                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
+                float valorProd = resultado.getFloat("valor"); // converte para ter os centavos
                 Produto p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
-                this.listaProdutos.add(p);
+                listaProdutos.add(p);
             }
         } catch (SQLException ex) {
             ex.printStackTrace();
         }finally{
             conn = Conexao.desconectar();
         }
-        return this.listaProdutos;
+        return listaProdutos;
     }
     
 }
