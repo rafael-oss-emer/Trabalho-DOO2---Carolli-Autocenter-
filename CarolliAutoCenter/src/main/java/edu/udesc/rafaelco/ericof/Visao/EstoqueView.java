@@ -152,7 +152,7 @@ public class EstoqueView extends javax.swing.JFrame {
         LB_Categoria = new javax.swing.JLabel();
         LB_OrdenarPor = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         LB_PesquisarProduto.setText("Pesquisar Nome produto");
 
