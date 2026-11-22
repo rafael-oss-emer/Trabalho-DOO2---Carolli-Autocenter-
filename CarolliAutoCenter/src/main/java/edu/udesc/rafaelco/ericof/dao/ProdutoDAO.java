@@ -20,7 +20,6 @@ import java.util.List;
  */
 public class ProdutoDAO implements IProdutoDAO{
     
-    private List<Produto> listaProdutos = new ArrayList();
     
     private void criarTabela() {
         Connection conn = Conexao.conectar();
@@ -64,7 +63,7 @@ public class ProdutoDAO implements IProdutoDAO{
             pstmt.setString(3,pCadastro.getCategoria());
             pstmt.setString(4,pCadastro.getDescricao());
             pstmt.setInt(5,pCadastro.getQuantidade());
-            pstmt.setFloat(6,pCadastro.getValor());
+            pstmt.setInt(6, Math.round(pCadastro.getValor() * 100));
             
             pstmt.execute();
             
@@ -199,6 +198,8 @@ public class ProdutoDAO implements IProdutoDAO{
         String sql = "SELECT * FROM produtos;";
         Statement stmt;
         
+        List<Produto> listaProdutos = new ArrayList();
+        
         try {
             stmt = conn.createStatement();
             ResultSet resultado = stmt.executeQuery(sql);
@@ -212,14 +213,14 @@ public class ProdutoDAO implements IProdutoDAO{
                 int qtdProd = resultado.getInt("quantidade");
                 float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
                 Produto p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
-                this.listaProdutos.add(p);
+                listaProdutos.add(p);
             }
         } catch (SQLException ex) {
             ex.printStackTrace();
         }finally{
             conn = Conexao.desconectar();
         }
-        return this.listaProdutos;
+        return listaProdutos;
     }
     
     @Override
