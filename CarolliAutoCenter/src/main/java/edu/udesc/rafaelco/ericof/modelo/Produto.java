@@ -4,6 +4,8 @@
  */
 package edu.udesc.rafaelco.ericof.modelo;
 
+import edu.udesc.rafaelco.ericof.Excecao.ProdutoException;
+
 /**
  *
  * @author ossem&Erico
@@ -95,6 +97,25 @@ public class Produto implements Comparable<Produto>{
     public void setValor(float valor) {
         this.valor = valor;
     } 
+    
+    public void validar() throws ProdutoException{
+        
+        if(nome==null||nome.isBlank())
+            throw new ProdutoException("Nome esta vazio!");
+         
+         if(tamanho==null||tamanho.isBlank())
+             throw new ProdutoException("Tamanho esta vazio!");
+         
+         if(categoria==null|| categoria.isBlank())
+             throw new ProdutoException("Selecione uma categoria");
+         
+         if(!Float.isFinite(valor)||valor<=0)
+             throw new ProdutoException("O valor deve ser maior que zero");
+         
+         if(quantidade<0)
+             throw new ProdutoException("A quantidade não pode ser negativa");
+        
+    }
 
     @Override
     public int compareTo(Produto o) {
