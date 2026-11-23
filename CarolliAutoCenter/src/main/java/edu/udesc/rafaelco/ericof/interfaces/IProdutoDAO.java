@@ -19,7 +19,7 @@ public interface IProdutoDAO {
         
     Produto buscar(int codigo);
     
-    Produto buscar(float valorMin, float valorMax);
+    List<Produto> buscar(float valorMin, float valorMax);
     
     boolean apagar(Produto p);
     

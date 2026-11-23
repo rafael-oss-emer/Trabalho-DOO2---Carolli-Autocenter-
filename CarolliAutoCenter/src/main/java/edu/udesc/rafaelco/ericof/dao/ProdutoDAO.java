@@ -20,15 +20,16 @@ import java.util.List;
  */
 public class ProdutoDAO implements IProdutoDAO{
     
-    private List<Produto> listaProdutos = new ArrayList();
-    
-    private void criarTabela(){
+    private void criarTabela() {
         Connection conn = Conexao.conectar();
         String sql= "CREATE TABLE IF NOT EXISTS produtos("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "nome VARCHAR(100),"
                 + "tamanho VARCHAR(15), "
-                + "valor INTEGER" //precisa sempre dividir por 100 e multiplicar por 100 quando mexer com valor
+                + "descricao VARCHAR(200),"
+                + "categoria VARCHAR(10),"
+                + "quantidade INT,"
+                + "valor NUMERIC(10,2)" //precisa sempre dividir por 100 e multiplicar por 100 quando mexer com valor
                 + ");";
 
         Statement stmt = null;
@@ -47,25 +48,28 @@ public class ProdutoDAO implements IProdutoDAO{
     }
     
     @Override
-    public boolean cadastrarProduto(Produto p) {
+    public boolean cadastrarProduto(Produto pCadastro) {
         Connection conn = Conexao.conectar();
         
-        String sql = "INSERT INTO produtos (nome,tamanho,valor) VALUES(?, ?, ?);";
+        String sql = "INSERT INTO produtos (nome,tamanho,categoria,descricao,quantidade,valor) VALUES(?, ?, ?, ?, ?, ?);";
         PreparedStatement pstmt;
         
-        try {
-            pstmt = conn.prepareStatement(sql);
-            
-            pstmt.setString(1,p.getNome());
-            pstmt.setString(2,p.getTamanho());
-            pstmt.setFloat(3,p.getValor());
+        try {   
+            pstmt = conn.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS);
+        
+            pstmt.setString(1,pCadastro.getNome());
+            pstmt.setString(2,pCadastro.getTamanho());
+            pstmt.setString(3,pCadastro.getCategoria());
+            pstmt.setString(4,pCadastro.getDescricao());
+            pstmt.setInt(5,pCadastro.getQuantidade());
+            pstmt.setFloat(6,pCadastro.getValor());
             
             pstmt.execute();
             
             final ResultSet resultado = pstmt.getGeneratedKeys();
             if(resultado.next()){
                 int id = resultado.getInt(1);
-                p.setId(id);
+                pCadastro.setId(id);
             }
             return true;
         } catch (SQLException ex) {
@@ -77,7 +81,7 @@ public class ProdutoDAO implements IProdutoDAO{
     }
 
     @Override
-    public Produto buscar(String NOME) {
+    public Produto buscar(String nomeBusca) {
         Connection conn = Conexao.conectar();
         String sql = "SELECT * FROM produtos WHERE nome = ?;";
         PreparedStatement pstmt;
@@ -85,15 +89,18 @@ public class ProdutoDAO implements IProdutoDAO{
         
         try {
             pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, NOME);
+            pstmt.setString(1, nomeBusca);
             ResultSet resultado = pstmt.executeQuery();
             
            while(resultado.next()){
                 int idProd = resultado.getInt("id");
                 String nomeProd = resultado.getString("nome");
                 String tamanhoProd = resultado.getString("tamanho");
-                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
-                p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
+                String descricaoProd = resultado.getString("descricao");
+                String categoriaProd = resultado.getString("categoria");
+                int qtdProd = resultado.getInt("quantidade");
+                float valorProd = resultado.getFloat("valor"); // converte para ter os centavos
+                p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
            }
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -104,7 +111,7 @@ public class ProdutoDAO implements IProdutoDAO{
     }
 
     @Override
-    public Produto buscar(int codigo) {
+    public Produto buscar(int codBusca) {
         Connection conn = Conexao.conectar();
         String sql = "SELECT * FROM produtos WHERE id = ?;";
         PreparedStatement pstmt;
@@ -112,15 +119,18 @@ public class ProdutoDAO implements IProdutoDAO{
         
         try {
             pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, codigo);
+            pstmt.setInt(1, codBusca);
             ResultSet resultado = pstmt.executeQuery();
             
            while(resultado.next()){
                 int idProd = resultado.getInt("id");
                 String nomeProd = resultado.getString("nome");
                 String tamanhoProd = resultado.getString("tamanho");
-                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
-                p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
+                String descricaoProd = resultado.getString("descricao");
+                String categoriaProd = resultado.getString("categoria");
+                int qtdProd = resultado.getInt("quantidade");
+                float valorProd = resultado.getFloat("valor"); // converte para ter os centavos
+                p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
            }
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -131,7 +141,8 @@ public class ProdutoDAO implements IProdutoDAO{
     }
 
     @Override
-    public Produto buscar(float valorMin, float valorMax) {
+    public List<Produto> buscar(float valorMin, float valorMax) {
+        List<Produto> listaProdutos = new ArrayList();
         Connection conn = Conexao.conectar();
         String sql = "SELECT * FROM produtos WHERE valor >= ? AND valor <= ?;";
         PreparedStatement pstmt;
@@ -139,36 +150,40 @@ public class ProdutoDAO implements IProdutoDAO{
         
         try {
             pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, ""+valorMin);
-            pstmt.setString(2, ""+valorMax);
+            pstmt.setFloat(1,valorMin);
+            pstmt.setFloat(2,valorMax);
             ResultSet resultado = pstmt.executeQuery();
             
            while(resultado.next()){
                 int idProd = resultado.getInt("id");
                 String nomeProd = resultado.getString("nome");
                 String tamanhoProd = resultado.getString("tamanho");
-                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
-                p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
+                String descricaoProd = resultado.getString("descricao");
+                String categoriaProd = resultado.getString("categoria");
+                int qtdProd = resultado.getInt("quantidade");
+                float valorProd = resultado.getFloat("valor"); // converte para ter os centavos
+                p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
+                listaProdutos.add(p);
            }
         } catch (SQLException ex) {
             ex.printStackTrace();
         }finally{
             conn = Conexao.desconectar();
         }
-        return p;
+        return listaProdutos;
     }
 
     @Override
-    public boolean apagar(Produto p) {
+    public boolean apagar(Produto pBusca) {
         Connection conn = Conexao.conectar();
         String sql = "DELETE FROM produtos WHERE id = ?;";
         PreparedStatement pstmt;
         
         try {
             pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, String.valueOf(p.getId()));
+            pstmt.setInt(1,pBusca.getId() );
             pstmt.execute();
-            p.setId(0);
+            pBusca.setId(0);
             return true;
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -180,6 +195,7 @@ public class ProdutoDAO implements IProdutoDAO{
 
     @Override
     public List<Produto> buscarTodosProdutos() {
+        List<Produto> listaProdutos = new ArrayList();
         Connection conn = Conexao.conectar();
         String sql = "SELECT * FROM produtos;";
         Statement stmt;
@@ -192,16 +208,19 @@ public class ProdutoDAO implements IProdutoDAO{
                 int idProd = resultado.getInt("id");
                 String nomeProd = resultado.getString("nome");
                 String tamanhoProd = resultado.getString("tamanho");
-                float valorProd = resultado.getInt("valor")/100f; // converte para ter os centavos
-                Produto p = new Produto(idProd,nomeProd,tamanhoProd,valorProd);
-                this.listaProdutos.add(p);
+                String descricaoProd = resultado.getString("descricao");
+                String categoriaProd = resultado.getString("categoria");
+                int qtdProd = resultado.getInt("quantidade");
+                float valorProd = resultado.getFloat("valor"); // converte para ter os centavos
+                Produto p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
+                listaProdutos.add(p);
             }
         } catch (SQLException ex) {
             ex.printStackTrace();
         }finally{
             conn = Conexao.desconectar();
         }
-        return this.listaProdutos;
+        return listaProdutos;
     }
     
 }
