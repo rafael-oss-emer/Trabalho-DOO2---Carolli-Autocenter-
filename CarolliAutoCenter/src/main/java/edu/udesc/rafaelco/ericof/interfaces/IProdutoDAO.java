@@ -16,10 +16,9 @@ public interface IProdutoDAO {
     //fazer uma sobrecarga no método buscar para ter várias formas de buscar os produtos
     Produto buscar(String nome);
     
-        
-    Produto buscar(int codigo);
+    List<Produto> buscaGeral(String termoBusca);     
     
-    List<Produto> buscar(float valorMin, float valorMax);
+    Produto buscar(int codigo);
     
     boolean apagar(Produto p);
     

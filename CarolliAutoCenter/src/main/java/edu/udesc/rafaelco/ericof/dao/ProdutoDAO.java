@@ -140,39 +140,7 @@ public class ProdutoDAO implements IProdutoDAO{
         return p;
     }
 
-    @Override
-    public List<Produto> buscar(float valorMin, float valorMax) {
-        List<Produto> listaProdutos = new ArrayList();
-        Connection conn = Conexao.conectar();
-        String sql = "SELECT * FROM produtos WHERE valor >= ? AND valor <= ?;";
-        PreparedStatement pstmt;
-        Produto p = null;
-        
-        try {
-            pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1,Math.round(valorMin * 100));
-            pstmt.setInt(2,Math.round(valorMax* 100));
-            ResultSet resultado = pstmt.executeQuery();
-            
-           while(resultado.next()){
-                int idProd = resultado.getInt("id");
-                String nomeProd = resultado.getString("nome");
-                String tamanhoProd = resultado.getString("tamanho");
-                String descricaoProd = resultado.getString("descricao");
-                String categoriaProd = resultado.getString("categoria");
-                int qtdProd = resultado.getInt("quantidade");
-                float valorProd = resultado.getFloat("valor")/100f; // converte para ter os centavos
-                p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
-                listaProdutos.add(p);
-           }
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }finally{
-            conn = Conexao.desconectar();
-        }
-        return listaProdutos;
-    }
-
+    
     @Override
     public boolean apagar(Produto pBusca) {
         Connection conn = Conexao.conectar();
@@ -258,5 +226,41 @@ public class ProdutoDAO implements IProdutoDAO{
             conn = Conexao.desconectar();
     }
 }
-    
-}
+
+    @Override
+    public List<Produto> buscaGeral(String termoBusca) {
+        Connection conn = Conexao.conectar();
+        String sql = "SELECT * FROM produtos WHERE nome LIKE ? OR tamanho LIKE ? OR descricao LIKE ? OR categoria LIKE ? OR quantidade LIKE ? or valor LIKE ?;";
+        PreparedStatement pstmt;
+        List<Produto> lista = new ArrayList(); 
+        
+        try {
+            pstmt = conn.prepareStatement(sql);
+            String termoFormatado = "%" + termoBusca+"%";
+            pstmt.setString(1, termoBusca);
+            pstmt.setString(2, termoBusca);
+            pstmt.setString(3, termoBusca);
+            pstmt.setString(4, termoBusca);
+            pstmt.setString(5, termoBusca);
+            pstmt.setString(6, termoBusca);
+            ResultSet resultado = pstmt.executeQuery();
+            
+           while(resultado.next()){
+                int idProd = resultado.getInt("id");
+                String nomeProd = resultado.getString("nome");
+                String tamanhoProd = resultado.getString("tamanho");
+                String descricaoProd = resultado.getString("descricao");
+                String categoriaProd = resultado.getString("categoria");
+                int qtdProd = resultado.getInt("quantidade");
+                float valorProd = resultado.getFloat("valor") / 100f; // converte para ter os centavos
+                Produto p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
+                lista.add(p);
+           }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }finally{
+            conn = Conexao.desconectar();
+        }
+        return lista;
+    }
+    }
