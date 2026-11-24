@@ -26,7 +26,7 @@ public class TelaInicial extends javax.swing.JFrame {
         initComponents();
         BT_Estoque.addActionListener(e -> acaoEstoque());
         BT_Catalogo.addActionListener(e -> acaoCatalogo());
-        
+        setLocationRelativeTo(null);
         setVisible(true);
     }
     
