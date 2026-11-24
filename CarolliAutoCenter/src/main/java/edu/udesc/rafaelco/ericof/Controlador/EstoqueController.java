@@ -145,6 +145,12 @@ public class EstoqueController extends ProdutoController {
         //exclur item
         
         int id = view.getIdSelecionado();
+       
+        if (id == -1) {
+            view.mostrarMensagem("Selecione um produto para excluir!");
+            return;
+        }
+        
         Produto p = dao.buscar(id);
         
         dao.apagar(p);
