@@ -24,9 +24,10 @@ public class EstoqueController extends ProdutoController {
         super(dao);
         this.view=view;
         
-        ativarAcoes();
         view.popularCategoria();
         view.popularOrdenacao();
+        ativarAcoes();
+        acaoAtualizarTabela();
     }
  
     @Override
@@ -56,14 +57,14 @@ public class EstoqueController extends ProdutoController {
           int id = view.getIdSelecionado();
           
             if (id == -1) {
-                view.mostrarMensagem("Selecione um produto para alterar.");
+                view.mostrarMensagem("Selecione um produto para alterar");
                 return;
             }
             
         Produto produto = dao.buscar(id);
         
             if (produto == null) {
-                view.mostrarMensagem("Produto não encontrado.");
+                view.mostrarMensagem("Produto não encontrado");
                 return;
             }
 
@@ -147,6 +148,11 @@ public class EstoqueController extends ProdutoController {
         Produto p = dao.buscar(id);
         
         dao.apagar(p);
+        
+        acaoAtualizarTabela();
+        
+        view.mostrarMensagem("Item excluido com sucesso!");
+        
     }
 
     private void acaoPesquisar() {
