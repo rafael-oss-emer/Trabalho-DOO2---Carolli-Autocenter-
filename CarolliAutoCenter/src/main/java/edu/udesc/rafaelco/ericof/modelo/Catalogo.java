@@ -14,6 +14,13 @@ public class Catalogo extends Produto{
         super(nome, tamanho, descricao, categoria, quantidade, valor);
         this.catalogo = catalogo;
     }
+    public Catalogo(int id,String nome, String tamanho, String descricao, String categoria, int quantidade, float valor, String catalogo) {
+        super(id,nome, tamanho, descricao, categoria, quantidade, valor);
+        this.catalogo = catalogo;
+    }
+    
+        
+        
 
     public String getCatalogo() {
         return catalogo;

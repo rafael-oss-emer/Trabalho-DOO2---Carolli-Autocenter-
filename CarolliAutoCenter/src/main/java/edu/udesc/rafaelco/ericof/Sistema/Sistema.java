@@ -20,17 +20,6 @@ public class Sistema {
 
     public static void main(String[] args){
         //assim fica mais simples, vai por mim ass.Érico =)
-        IProdutoDAO dao = new ProdutoDAO();
-        for(int i=1; i<=10;i++){
-            String nome="Produto"+i;
-            String tamanho = "175/65R14";
-            String descricao = "Objetos testes";
-            String categoria = "Todas";
-            int qtd = 10;
-            float valor = 1150.39f;
-            Produto p = new Produto(nome,tamanho,descricao,categoria,qtd,valor);
-            dao.cadastrarProduto(p);
-        }
         
         TelaInicial telaInicial = new TelaInicial();
     }

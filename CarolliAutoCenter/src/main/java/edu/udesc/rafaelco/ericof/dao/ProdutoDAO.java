@@ -237,12 +237,12 @@ public class ProdutoDAO implements IProdutoDAO{
         try {
             pstmt = conn.prepareStatement(sql);
             String termoFormatado = "%" + termoBusca+"%";
-            pstmt.setString(1, termoBusca);
-            pstmt.setString(2, termoBusca);
-            pstmt.setString(3, termoBusca);
-            pstmt.setString(4, termoBusca);
-            pstmt.setString(5, termoBusca);
-            pstmt.setString(6, termoBusca);
+            
+            for(int i=1; i<=5;i++){
+                pstmt.setString(i, termoFormatado);
+            }
+            String termoValor = "%" + termoBusca.replace(",", "").replace(".", "") + "%";
+            pstmt.setString(6, termoValor);
             ResultSet resultado = pstmt.executeQuery();
             
            while(resultado.next()){
@@ -252,7 +252,7 @@ public class ProdutoDAO implements IProdutoDAO{
                 String descricaoProd = resultado.getString("descricao");
                 String categoriaProd = resultado.getString("categoria");
                 int qtdProd = resultado.getInt("quantidade");
-                float valorProd = resultado.getFloat("valor") / 100f; // converte para ter os centavos
+                float valorProd = resultado.getInt("valor") / 100f; // converte para ter os centavos
                 Produto p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
                 lista.add(p);
            }
@@ -263,4 +263,4 @@ public class ProdutoDAO implements IProdutoDAO{
         }
         return lista;
     }
-    }
+}

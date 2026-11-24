@@ -53,7 +53,7 @@ public class CatalogoVisao extends javax.swing.JFrame {
         cbCatalogo.addItem("Lançamentos");
     }
     
-    //gets
+    //gets/sets
     public String getBuscar(){
         return tfBuscar.getText();
     }
@@ -67,18 +67,16 @@ public class CatalogoVisao extends javax.swing.JFrame {
     }
     
     public int getLinhaSelecionada(){
-        return tabelaProdutos.getSelectedRow();
+        
+        int linha = tabelaProdutos.getSelectedRow();
+        return Integer.parseInt(tabelaProdutos.getValueAt(linha, 0).toString());
     }
     
-    public Catalogo getProdutoParaAdicionar(){
-        int linha = getLinhaSelecionada();
-        String nome = tabelaProdutos.getValueAt(linha, 1).toString();
-        String categoria = tabelaProdutos.getValueAt(linha, 2).toString();
-        String  catalogo = tabelaProdutos.getValueAt(linha, 3).toString();
-        float valor = Float.parseFloat(tabelaProdutos.getValueAt(linha, 4).toString());
-        Catalogo c = new Catalogo(nome, catalogo, categoria, categoria, linha, valor,catalogo);
-        return c;
+    public void limparCampos(){
+        tfBuscar.setText("");
     }
+    
+    
     
     //acao botoes
     
@@ -90,7 +88,7 @@ public class CatalogoVisao extends javax.swing.JFrame {
         btnAdicionarCatalogo.addActionListener(acao);
     }
     
-    //basta limparTabela() e depois fazer um for com addLinha com a lista de objetos
+    
     public void addAcaoBotaoAtualizar(ActionListener acao){
         btnAtualizarCatalogo.addActionListener(acao);
     }
@@ -108,7 +106,9 @@ public class CatalogoVisao extends javax.swing.JFrame {
         return tabelaProdutos.getModel();
     }
     
-    public int getNumeroColunas(){return 5;}
+    public int getNumeroColunas(){
+        return 5;
+    }
     
 
     /**
@@ -130,7 +130,6 @@ public class CatalogoVisao extends javax.swing.JFrame {
         tabelaProdutos = new javax.swing.JTable();
         btnAdicionarCatalogo = new javax.swing.JButton();
         btnEditarCatalogo = new javax.swing.JButton();
-        btnExcluirCatalogo = new javax.swing.JButton();
         btnAtualizarCatalogo = new javax.swing.JButton();
         tfBuscar = new javax.swing.JTextField();
 
@@ -178,8 +177,6 @@ public class CatalogoVisao extends javax.swing.JFrame {
 
         btnEditarCatalogo.setText("Editar");
 
-        btnExcluirCatalogo.setText("Excluir");
-
         btnAtualizarCatalogo.setText("Atualizar");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -203,12 +200,10 @@ public class CatalogoVisao extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(btnAdicionarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnEditarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnEditarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnExcluirCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnAtualizarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnAtualizarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(0, 0, Short.MAX_VALUE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -244,7 +239,6 @@ public class CatalogoVisao extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAdicionarCatalogo)
                     .addComponent(btnEditarCatalogo)
-                    .addComponent(btnExcluirCatalogo)
                     .addComponent(btnAtualizarCatalogo))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -261,7 +255,6 @@ public class CatalogoVisao extends javax.swing.JFrame {
     private javax.swing.JButton btnAdicionarCatalogo;
     private javax.swing.JButton btnAtualizarCatalogo;
     private javax.swing.JButton btnEditarCatalogo;
-    private javax.swing.JButton btnExcluirCatalogo;
     private javax.swing.JButton btnPesquisa;
     private javax.swing.JComboBox<String> cbCatalogo;
     private javax.swing.JComboBox<String> cbCategoria;

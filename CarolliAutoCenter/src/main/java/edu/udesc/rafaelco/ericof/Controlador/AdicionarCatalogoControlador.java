@@ -25,12 +25,12 @@ public class AdicionarCatalogoControlador extends ProdutoController{
 
     @Override
     public void ativarAcoes() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        System.out.println("sem funcionar os botões");
     }
 
     @Override
     public void ficarVisivel() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        visao.setVisible(true);
     }
     
     
