@@ -32,7 +32,6 @@ public class CadastrarProdutoController extends ProdutoController{
         this.modelo=produto;
         
         preencherFormulario(produto);
-        ativarAcoes();
     }
     
     @Override
@@ -42,7 +41,7 @@ public class CadastrarProdutoController extends ProdutoController{
     }
 
     private void preencherFormulario(Produto produto) {
-
+        view.preencherCampos(produto);
     }
 
     public void acaoSalvar() {
@@ -59,7 +58,7 @@ public class CadastrarProdutoController extends ProdutoController{
         //validação
         produto.validar();
         
-        //decizão se sera paraatualizar um produto ou se sera para adicionar im
+        //decizão se sera paraatualizar um produto ou se sera para adicionar um
         if(modelo==null){
             dao.cadastrarProduto(produto);
             view.limparCampos();
@@ -69,13 +68,12 @@ public class CadastrarProdutoController extends ProdutoController{
         else{
            produto.setId(modelo.getId());
            
-           //ataulizar
-           
            dao.atualizarProduto(produto);
            
            view.mostrarMensagem("Atualizado com Sucesso!");
         }
-        
+        } catch (NumberFormatException e) {
+            view.mostrarMensagem("Informe um preço válido.");
         }catch(ProdutoException ex){
             view.mostrarMensagem(ex.getMessage());
         }
