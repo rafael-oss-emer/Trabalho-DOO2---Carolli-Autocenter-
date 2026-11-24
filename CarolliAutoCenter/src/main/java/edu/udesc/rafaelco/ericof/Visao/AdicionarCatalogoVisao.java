@@ -4,6 +4,8 @@
  */
 package edu.udesc.rafaelco.ericof.visao;
 
+import edu.udesc.rafaelco.ericof.modelo.Produto;
+
 /**
  *
  * @author ossem
@@ -11,17 +13,37 @@ package edu.udesc.rafaelco.ericof.visao;
 public class AdicionarCatalogoVisao extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdicionarCatalogoVisao.class.getName());
-
     /**
      * Creates new form AdicionarCatalogoVisao
      */
+    
+    
     public AdicionarCatalogoVisao() {
         initComponents();
         
 //        fazer aqui pra ele puxar dos itens de estoque e 
 //        fazer a seção de onde vai ficar no cátlogo, exemplo destaque,rpomoção e blablabla
     }
-
+    
+    public void popularCatalgo(){
+        cbCatalogo.removeAllItems();
+        
+        cbCatalogo.addItem("Promoção");
+        cbCatalogo.addItem("Itens em Destaque");
+        cbCatalogo.addItem("Popular");
+        cbCatalogo.addItem("Lançamentos");
+    }
+    
+    public void exibirInformacoesProduto(Produto p){
+        
+    
+    }
+    
+    
+    
+    //acoes botoes salvar cancelar e limpar
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -35,14 +57,12 @@ public class AdicionarCatalogoVisao extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        cbCatalogo = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
         jButton3 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
-        jLabel1.setText("Categoria do destaque");
+        jLabel1.setText("Catalogo");
 
         jLabel2.setText("Informações do produto");
 
@@ -50,7 +70,7 @@ public class AdicionarCatalogoVisao extends javax.swing.JFrame {
 
         jButton2.setText("Salvar");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cbCatalogo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
@@ -70,7 +90,7 @@ public class AdicionarCatalogoVisao extends javax.swing.JFrame {
                             .addComponent(jLabel2)
                             .addComponent(jLabel1)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(jComboBox1, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(cbCatalogo, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(50, 50, 50)
@@ -86,7 +106,7 @@ public class AdicionarCatalogoVisao extends javax.swing.JFrame {
                 .addGap(29, 29, 29)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cbCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -109,10 +129,10 @@ public class AdicionarCatalogoVisao extends javax.swing.JFrame {
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> cbCatalogo;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;

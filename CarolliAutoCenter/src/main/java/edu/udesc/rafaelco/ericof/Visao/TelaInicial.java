@@ -5,8 +5,10 @@
 package edu.udesc.rafaelco.ericof.Visao;
 
 import edu.udesc.rafaelco.ericof.Controlador.EstoqueController;
+import edu.udesc.rafaelco.ericof.controlador.CatalogoControlador;
 import edu.udesc.rafaelco.ericof.dao.ProdutoDAO;
 import edu.udesc.rafaelco.ericof.interfaces.IProdutoDAO;
+import edu.udesc.rafaelco.ericof.visao.CatalogoVisao;
 import java.awt.event.ActionListener;
 
 /**
@@ -38,6 +40,12 @@ public class TelaInicial extends javax.swing.JFrame {
     }
     
     private void acaoCatalogo() {
+        CatalogoVisao visao = new CatalogoVisao();
+        IProdutoDAO dao = new ProdutoDAO();
+        
+        //controlador
+        CatalogoControlador controlador = new CatalogoControlador(dao, visao);
+        controlador.ficarVisivel();
         
     }
 
