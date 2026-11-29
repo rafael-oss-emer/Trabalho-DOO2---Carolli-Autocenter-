@@ -10,14 +10,14 @@ import java.awt.event.ActionListener;
  *
  * @author ossem
  */
-public class CriarCatalogoVisao extends javax.swing.JFrame {
+public class CriarCatalogoView extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CriarCatalogoVisao.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CriarCatalogoView.class.getName());
 
     /**
      * Creates new form CriarCatalogoVisao
      */
-    public CriarCatalogoVisao() {
+    public CriarCatalogoView() {
         initComponents();
     }
 
@@ -40,6 +40,14 @@ public class CriarCatalogoVisao extends javax.swing.JFrame {
     public void limparCampos(){
         taDescricao.setText("");
         tfCatalogo.setText("");
+    }
+    
+    public void setCatalogo(String catalogo){
+        tfCatalogo.setText(catalogo);
+    }
+    
+    public void setDescricao(String descricao){
+        taDescricao.setText(descricao);
     }
     
     //acao botoão

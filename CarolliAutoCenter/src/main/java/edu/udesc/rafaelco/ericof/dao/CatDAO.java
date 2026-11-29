@@ -65,8 +65,21 @@ public class CatDAO implements ICatalogoDAO {
     }
 
     @Override
-    public boolean editarCatalogo(Catalogo catalogo)throws CatalogoException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public boolean editarCatalogo(Catalogo catalogoAntigo, Catalogo catalogoNovo)throws CatalogoException {
+           if((catalogoAntigo.getCatalogo().equalsIgnoreCase("")) || (catalogoNovo.getCatalogo().equalsIgnoreCase(""))){
+               throw new CatalogoException("Nenhum catalogo foi selecionado para editar!");
+           }
+           
+            Catalogo catalogoBanco = banco.get(catalogoAntigo.getId());
+    
+            if (catalogoBanco == null) {
+                throw new CatalogoException("Catálogo não encontrado no banco de dados!");
+            }
+            
+            catalogoBanco.setCatalogo(catalogoNovo.getCatalogo());
+            catalogoBanco.setDescricao(catalogoNovo.getDescricao());
+           return true;
+           
     }
     
 }

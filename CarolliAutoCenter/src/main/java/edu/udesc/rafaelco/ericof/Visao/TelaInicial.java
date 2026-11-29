@@ -44,7 +44,7 @@ public class TelaInicial extends javax.swing.JFrame {
     }
     
     private void acaoCatalogo() {
-        EditarCatalogoVisao visao = new EditarCatalogoVisao();
+        ManterCatalogoVisao visao = new ManterCatalogoVisao();
         ICatalogoDAO dao = new CatDAO();
         
         //precisa de produto pois os produtos serão adicionados ao catalogo

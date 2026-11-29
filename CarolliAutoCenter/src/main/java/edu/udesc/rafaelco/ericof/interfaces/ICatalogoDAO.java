@@ -16,7 +16,7 @@ import java.util.Set;
 public interface ICatalogoDAO {
     public boolean cadastrarCatalogo(Catalogo catalogo) throws CatalogoException;
     public boolean excluirCatalogo(Catalogo catalogo)throws CatalogoException;
-    public boolean editarCatalogo(Catalogo catalogo)throws CatalogoException;
+    public boolean editarCatalogo(Catalogo catalogoAntigo, Catalogo catalogoNovo)throws CatalogoException;
     public Catalogo buscar(int id);
     public Map<Integer, Catalogo> buscarTodos();
     public Set<String> listarTiposUnicos();

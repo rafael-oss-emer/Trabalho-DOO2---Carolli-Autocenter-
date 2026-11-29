@@ -5,8 +5,8 @@
 package edu.udesc.rafaelco.ericof.Controlador;
 
 import edu.udesc.rafaelco.ericof.Excecao.CatalogoException;
-import edu.udesc.rafaelco.ericof.Visao.CriarCatalogoVisao;
-import edu.udesc.rafaelco.ericof.Visao.EditarCatalogoVisao;
+import edu.udesc.rafaelco.ericof.Visao.CriarCatalogoView;
+import edu.udesc.rafaelco.ericof.Visao.ManterCatalogoVisao;
 import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.modelo.Catalogo;
 import java.util.List;
@@ -18,11 +18,11 @@ import javax.swing.JOptionPane;
  * @author ossem
  */
 public class CatalogoController {
-    private EditarCatalogoVisao visao;
+    private ManterCatalogoVisao visao;
     private Catalogo modelo;
     private ICatalogoDAO dao;
 
-    public CatalogoController(EditarCatalogoVisao visao, Catalogo modelo, ICatalogoDAO dao) {
+    public CatalogoController(ManterCatalogoVisao visao, Catalogo modelo, ICatalogoDAO dao) {
         this.visao = visao;
         this.modelo = modelo;
         this.dao = dao;
@@ -31,7 +31,7 @@ public class CatalogoController {
         atualizarCatalogo();
     }
     
-    public CatalogoController(EditarCatalogoVisao visao, ICatalogoDAO dao) {
+    public CatalogoController(ManterCatalogoVisao visao, ICatalogoDAO dao) {
         this.visao = visao;
         this.dao = dao;
         
@@ -59,13 +59,12 @@ public class CatalogoController {
     private void cadastrarCatalogo(){
         
         //isso tudo pra um novo controller
-        CriarCatalogoVisao visaoCadastrar = new CriarCatalogoVisao();
-        CadastrarCatalogoController cadastro = new CadastrarCatalogoController(visaoCadastrar, dao);
+        CriarCatalogoView visaoCadastrar = new CriarCatalogoView();
+        CadastrarCatalogoController cadastro = new CadastrarCatalogoController(visaoCadastrar, dao,false);
         cadastro.ficarVisivel();
-        atualizarCatalogo();
     }
     
-    private void excluirCatalogo(){
+    private void excluirCatalogo() throws CatalogoException{
         //seleciona linha
         int linha = visao.getLinhaSelecionada();
         
@@ -95,11 +94,27 @@ public class CatalogoController {
                 //se clicar no não ou no x pra fechar
                 JOptionPane.showMessageDialog(null, "Exclusão cancelada.");
             }
+        }else{
+            throw new CatalogoException("Nenhum catalogo selecionado!");
         }
     }
     
-    private void cancelarEditar(){
-        visao.setVisible(false);
+    private void editarCatalogo() throws CatalogoException{
+        //seleciona linha
+        int linha = visao.getLinhaSelecionada();
+        
+        //verificia se tá selecionada
+        if(linha > 0){
+            modelo = dao.buscar(linha);
+            
+            //instancia a tela de criar catalogo com as informações e passa ehEditar por conta da ação do botão 
+            CriarCatalogoView visaoCadastrar = new CriarCatalogoView();
+            CadastrarCatalogoController cadastro = new CadastrarCatalogoController(visaoCadastrar,modelo, dao,true);
+            cadastro.ficarVisivel();
+            
+        }else{
+              throw new CatalogoException("Nenhum catalogo selecionado!");
+            }
     }
     
     private void ativarAcoes(){
@@ -110,10 +125,18 @@ public class CatalogoController {
             cadastrarCatalogo();
         });
         visao.addExcluirCatalogo((e) -> {
-            excluirCatalogo();
+            try {
+                excluirCatalogo();
+            } catch (CatalogoException ex) {
+                JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
         });
-        visao.addCancelarEditarCatalogo((e) -> {
-            cancelarEditar();
+        visao.addEditarCatalogo((e) -> {
+            try {
+                editarCatalogo();
+            } catch (CatalogoException ex){
+                JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
         });
     }
     
