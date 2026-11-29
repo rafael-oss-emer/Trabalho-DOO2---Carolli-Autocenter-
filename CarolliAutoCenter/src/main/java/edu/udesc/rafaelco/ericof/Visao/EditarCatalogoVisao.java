@@ -24,8 +24,6 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
         modelo = (DefaultTableModel) tabelaCatalogo.getModel();
     }
     
-    //métodos get
-    
     //ações
     public void addCadastrarCatalogo(ActionListener acao){
         btnCadastrarNovoCatalogo.addActionListener(acao);
@@ -38,6 +36,11 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
     public void addExcluirCatalogo(ActionListener acao){
         btnExcluir.addActionListener(acao);
     }
+    
+    public void addCancelarEditarCatalogo(ActionListener acao){
+        btnCancelar.addActionListener(acao);
+    }
+    
     //tabela
     public void addLinha(Object[] linha){
         modelo.addRow(linha);
@@ -79,14 +82,12 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jScrollPane2 = new javax.swing.JScrollPane();
         tabelaCatalogo = new javax.swing.JTable();
-        jButton3 = new javax.swing.JButton();
+        btnCancelar = new javax.swing.JButton();
         btnExcluir = new javax.swing.JButton();
         btnCadastrarNovoCatalogo = new javax.swing.JButton();
         btnAtualizar = new javax.swing.JButton();
 
         jButton1.setText("jButton1");
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setText("Pesquisar");
 
@@ -109,7 +110,7 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
 
         jScrollPane1.setViewportView(jScrollPane2);
 
-        jButton3.setText("Cancelar");
+        btnCancelar.setText("Cancelar");
 
         btnExcluir.setText("Excluir");
 
@@ -135,7 +136,7 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(btnExcluir, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -157,11 +158,11 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton3)
+                    .addComponent(btnCancelar)
                     .addComponent(btnExcluir)
                     .addComponent(btnCadastrarNovoCatalogo)
                     .addComponent(btnAtualizar))
-                .addContainerGap(51, Short.MAX_VALUE))
+                .addContainerGap(21, Short.MAX_VALUE))
         );
 
         pack();
@@ -175,10 +176,10 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAtualizar;
     private javax.swing.JButton btnCadastrarNovoCatalogo;
+    private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnExcluir;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;

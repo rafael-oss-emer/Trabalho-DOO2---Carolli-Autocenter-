@@ -98,6 +98,10 @@ public class CatalogoController {
         }
     }
     
+    private void cancelarEditar(){
+        visao.setVisible(false);
+    }
+    
     private void ativarAcoes(){
         visao.addAtualizarCatalogo((e) -> {
             atualizarCatalogo();
@@ -107,6 +111,9 @@ public class CatalogoController {
         });
         visao.addExcluirCatalogo((e) -> {
             excluirCatalogo();
+        });
+        visao.addCancelarEditarCatalogo((e) -> {
+            cancelarEditar();
         });
     }
     
