@@ -35,6 +35,9 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
         btnAtualizar.addActionListener(acao);
     }
     
+    public void addExcluirCatalogo(ActionListener acao){
+        btnExcluir.addActionListener(acao);
+    }
     //tabela
     public void addLinha(Object[] linha){
         modelo.addRow(linha);
@@ -77,7 +80,7 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         tabelaCatalogo = new javax.swing.JTable();
         jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        btnExcluir = new javax.swing.JButton();
         btnCadastrarNovoCatalogo = new javax.swing.JButton();
         btnAtualizar = new javax.swing.JButton();
 
@@ -108,7 +111,7 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
 
         jButton3.setText("Cancelar");
 
-        jButton4.setText("Excluir");
+        btnExcluir.setText("Excluir");
 
         btnCadastrarNovoCatalogo.setText("Cadastrar Novo");
 
@@ -134,7 +137,7 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnExcluir, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(btnAtualizar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -155,7 +158,7 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton3)
-                    .addComponent(jButton4)
+                    .addComponent(btnExcluir)
                     .addComponent(btnCadastrarNovoCatalogo)
                     .addComponent(btnAtualizar))
                 .addContainerGap(51, Short.MAX_VALUE))
@@ -172,10 +175,10 @@ public class EditarCatalogoVisao extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAtualizar;
     private javax.swing.JButton btnCadastrarNovoCatalogo;
+    private javax.swing.JButton btnExcluir;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;

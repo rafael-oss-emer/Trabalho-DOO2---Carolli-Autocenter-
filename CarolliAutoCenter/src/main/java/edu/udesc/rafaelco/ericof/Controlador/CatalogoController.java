@@ -65,12 +65,48 @@ public class CatalogoController {
         atualizarCatalogo();
     }
     
+    private void excluirCatalogo(){
+        //seleciona linha
+        int linha = visao.getLinhaSelecionada();
+        
+        //verificia se tá selecionada
+        if(linha > 0){
+            modelo = dao.buscar(linha);
+            
+            //pergunta se realmente deseja exluir o catalogo
+            int resposta = JOptionPane.showConfirmDialog(
+            null,
+            "Confirmar exclusão do catálogo: " + modelo.getCatalogo() + "?",
+            "Confirmação",
+            JOptionPane.YES_NO_OPTION
+            );
+            //apagar
+            if (resposta == JOptionPane.YES_OPTION) {
+                try {
+                    //exclui do banco
+                    dao.excluirCatalogo(modelo);
+                    //retorna que excluiu com sucesso
+                    JOptionPane.showMessageDialog(null, "Catálogo excluído com sucesso!");
+                } catch (CatalogoException ex) {
+                    //retorna que excluiu com sucesso
+                    JOptionPane.showMessageDialog(null, ex.getMessage());
+                }
+            }else {
+                //se clicar no não ou no x pra fechar
+                JOptionPane.showMessageDialog(null, "Exclusão cancelada.");
+            }
+        }
+    }
+    
     private void ativarAcoes(){
         visao.addAtualizarCatalogo((e) -> {
             atualizarCatalogo();
         });
         visao.addCadastrarCatalogo((e) -> {
             cadastrarCatalogo();
+        });
+        visao.addExcluirCatalogo((e) -> {
+            excluirCatalogo();
         });
     }
     

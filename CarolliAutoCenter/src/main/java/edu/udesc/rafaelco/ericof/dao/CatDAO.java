@@ -52,5 +52,21 @@ public class CatDAO implements ICatalogoDAO {
     public Set<String> listarTiposUnicos() {
         return filtro;
     }
+
+    @Override
+    public boolean excluirCatalogo(Catalogo catalogo)throws CatalogoException{
+        if(catalogo != null){
+            banco.remove(catalogo.getId());
+            filtro.remove(catalogo);
+            return true;
+        }else{
+            throw new CatalogoException("Catalogo não selecionado!");
+        }
+    }
+
+    @Override
+    public boolean editarCatalogo(Catalogo catalogo)throws CatalogoException {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
     
 }
