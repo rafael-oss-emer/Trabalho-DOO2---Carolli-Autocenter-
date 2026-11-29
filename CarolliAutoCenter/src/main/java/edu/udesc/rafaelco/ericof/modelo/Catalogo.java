@@ -8,26 +8,24 @@ package edu.udesc.rafaelco.ericof.modelo;
  *
  * @author ossem
  */
-public class Catalogo extends Produto{
+public class Catalogo{
+    private int id;
     private String catalogo;
-    public Catalogo(String nome, String tamanho, String descricao, String categoria, int quantidade, float valor, String catalogo) {
-        super(nome, tamanho, descricao, categoria, quantidade, valor);
-        this.catalogo = catalogo;
-    }
-    public Catalogo(int id,String nome, String tamanho, String descricao, String categoria, int quantidade, float valor, String catalogo) {
-        super(id,nome, tamanho, descricao, categoria, quantidade, valor);
-        this.catalogo = catalogo;
-    }
+    private static int geradorCodigo =0;
     
-        
-        
+    public Catalogo(int id, String catalogo){
+        this.catalogo = catalogo;
+        this.id = geradorCodigo++;
+    }
 
+    public int getId() {
+        return id;
+    }    
     public String getCatalogo() {
         return catalogo;
     }
-    
-    
-    
-    
-    
+
+    public void setCatalogo(String catalogo) {
+        this.catalogo = catalogo;
+    }    
 }

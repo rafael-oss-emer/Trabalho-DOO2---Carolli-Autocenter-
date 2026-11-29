@@ -67,7 +67,6 @@ public class CatalogoVisao extends javax.swing.JFrame {
     }
     
     public int getLinhaSelecionada(){
-        
         int linha = tabelaProdutos.getSelectedRow();
         return Integer.parseInt(tabelaProdutos.getValueAt(linha, 0).toString());
     }
@@ -147,10 +146,7 @@ public class CatalogoVisao extends javax.swing.JFrame {
 
         tabelaProdutos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+
             },
             new String [] {
                 "ID", "Nome", "Categoria", "Catalogo", "Valor", "Estoque"
@@ -160,7 +156,7 @@ public class CatalogoVisao extends javax.swing.JFrame {
                 java.lang.Integer.class, java.lang.String.class, java.lang.Object.class, java.lang.Object.class, java.lang.Integer.class, java.lang.Object.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, true, true, false, false
+                false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {

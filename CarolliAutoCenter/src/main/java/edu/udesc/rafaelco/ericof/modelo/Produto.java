@@ -64,8 +64,6 @@ public class Produto implements Comparable<Produto>{
         return quantidade;
     }
     
-    
-
     public float getValor() {
         return valor;
     }
@@ -114,7 +112,7 @@ public class Produto implements Comparable<Produto>{
          
          if(quantidade<0)
              throw new ProdutoException("A quantidade não pode ser negativa");
-        
+         
     }
 
     @Override
@@ -122,9 +120,11 @@ public class Produto implements Comparable<Produto>{
         return this.nome.compareTo(o.getNome());
     }
     
+    //exibir no catalogo
     @Override
     public String toString() {
-        return nome + " - " + tamanho;
+        return "Produto{" + "id=" + id + ", nome=" + nome + ", tamanho=" + tamanho + ", descricao=" + descricao + ", categoria=" + categoria + ", quantidade=" + quantidade + ", valor=" + valor + '}';
     }
+    
     
 }

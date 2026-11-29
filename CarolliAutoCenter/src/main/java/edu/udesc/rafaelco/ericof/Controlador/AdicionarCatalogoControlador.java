@@ -6,29 +6,28 @@ package edu.udesc.rafaelco.ericof.controlador;
 
 import edu.udesc.rafaelco.ericof.Controlador.ProdutoController;
 import edu.udesc.rafaelco.ericof.interfaces.IProdutoDAO;
-import edu.udesc.rafaelco.ericof.modelo.Catalogo;
+import edu.udesc.rafaelco.ericof.modelo.Produto;
 import edu.udesc.rafaelco.ericof.visao.AdicionarCatalogoVisao;
 
 /**
  *
  * @author ossem
  */
-public class AdicionarCatalogoControlador extends ProdutoController{
-    private Catalogo modelo;
+public class AdicionarCatalogoControlador{
+    private Produto modelo;
     private AdicionarCatalogoVisao visao;
-   
-    public AdicionarCatalogoControlador(IProdutoDAO dao,Catalogo c,AdicionarCatalogoVisao visao) {
-        super(dao);
-        this.modelo = c;
+    private final IProdutoDAO dao;
+    
+    public AdicionarCatalogoControlador(IProdutoDAO dao,Produto p,AdicionarCatalogoVisao visao, boolean ehEditavel) {
+        this.dao = dao;
+        this.modelo = p;
         this.visao = visao;
     }
-
-    @Override
+    
     public void ativarAcoes() {
         System.out.println("sem funcionar os botões");
     }
-
-    @Override
+    
     public void ficarVisivel() {
         visao.setVisible(true);
     }

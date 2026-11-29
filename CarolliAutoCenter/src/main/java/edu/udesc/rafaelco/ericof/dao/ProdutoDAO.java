@@ -130,6 +130,7 @@ public class ProdutoDAO implements IProdutoDAO{
                 String categoriaProd = resultado.getString("categoria");
                 int qtdProd = resultado.getInt("quantidade");
                 float valorProd = resultado.getFloat("valor")/100f; // converte para ter os centavos
+                
                 p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
            }
         } catch (SQLException ex) {
@@ -139,7 +140,6 @@ public class ProdutoDAO implements IProdutoDAO{
         }
         return p;
     }
-
     
     @Override
     public boolean apagar(Produto pBusca) {

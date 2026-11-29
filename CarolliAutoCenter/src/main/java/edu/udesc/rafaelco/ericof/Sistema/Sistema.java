@@ -4,13 +4,8 @@
  */
 package edu.udesc.rafaelco.ericof.Sistema;
 
-import edu.udesc.rafaelco.ericof.Controlador.EstoqueController;
-import edu.udesc.rafaelco.ericof.Visao.EstoqueView;
 import edu.udesc.rafaelco.ericof.Visao.TelaInicial;
-import edu.udesc.rafaelco.ericof.dao.Conexao;
-import edu.udesc.rafaelco.ericof.dao.ProdutoDAO;
-import edu.udesc.rafaelco.ericof.interfaces.IProdutoDAO;
-import edu.udesc.rafaelco.ericof.modelo.Produto;
+
 
 /**
  *

@@ -5,8 +5,11 @@
 package edu.udesc.rafaelco.ericof.Visao;
 
 import edu.udesc.rafaelco.ericof.Controlador.EstoqueController;
+import edu.udesc.rafaelco.ericof.Controlador.ProdutoController;
 import edu.udesc.rafaelco.ericof.controlador.CatalogoControlador;
+import edu.udesc.rafaelco.ericof.dao.CatDAO;
 import edu.udesc.rafaelco.ericof.dao.ProdutoDAO;
+import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.interfaces.IProdutoDAO;
 import edu.udesc.rafaelco.ericof.visao.CatalogoVisao;
 import java.awt.event.ActionListener;
@@ -34,17 +37,18 @@ public class TelaInicial extends javax.swing.JFrame {
         EstoqueView view = new EstoqueView();
         IProdutoDAO dao = new ProdutoDAO();
         
-        EstoqueController controller = new EstoqueController(dao, view);
+        ProdutoController controller = new EstoqueController(dao, view);
         
         controller.ficarVisivel();
     }
     
     private void acaoCatalogo() {
         CatalogoVisao visao = new CatalogoVisao();
-        IProdutoDAO dao = new ProdutoDAO();
+        ICatalogoDAO daoCatalogo = new CatDAO();
+        IProdutoDAO daoProduto = new ProdutoDAO();
         
-        //controlador
-        CatalogoControlador controlador = new CatalogoControlador(dao, visao);
+        //precisa de produto pois os produtos serão adicionados ao catalogo
+        CatalogoControlador controlador = new CatalogoControlador(daoCatalogo, daoProduto, visao);
         controlador.ficarVisivel();
         
     }

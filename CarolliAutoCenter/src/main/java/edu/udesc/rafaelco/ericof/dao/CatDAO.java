@@ -1,0 +1,55 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package edu.udesc.rafaelco.ericof.dao;
+
+import edu.udesc.rafaelco.ericof.Excecao.CatalogoException;
+import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
+import edu.udesc.rafaelco.ericof.modelo.Catalogo;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ *
+ * @author ossem
+ */
+public class CatDAO implements ICatalogoDAO {
+    private static Map<Integer,Catalogo> banco = new HashMap();
+    private static Set<String> filtro = new HashSet();
+    
+    @Override
+    public boolean cadastrarCatalogo(Catalogo catalogo){
+        if(catalogo.getId() == 0){
+            //excecao
+            return false;
+        }else 
+            if(filtro.contains(catalogo.getCatalogo())){
+               return false;
+        }
+        else{
+            banco.put(catalogo.getId(), catalogo);
+            filtro.add(catalogo.getCatalogo());
+            return true;
+        }
+    }
+
+    @Override
+    public Catalogo buscar(int id) {
+        Catalogo saida = banco.get(id);
+        return saida;
+    }
+
+    @Override
+    public Map<Integer,Catalogo> buscarTodos() {
+        return banco;
+    }
+
+    @Override
+    public Set<String> listarTiposUnicos() {
+        return filtro;
+    }
+    
+}

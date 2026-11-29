@@ -52,7 +52,6 @@ public class CadastrarProdutoController extends ProdutoController{
         float preco = view.getPreco();
         int quantidade = view.getQuantidade();
         String descricao = view.getDescricao();
-        
         Produto produto = new Produto(nome, tamanho, descricao, categoria, quantidade, preco);
         
         //validação
