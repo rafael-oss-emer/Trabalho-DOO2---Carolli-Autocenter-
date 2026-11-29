@@ -5,6 +5,7 @@
 package edu.udesc.rafaelco.ericof.controlador;
 
 import edu.udesc.rafaelco.ericof.Controlador.ProdutoController;
+import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.interfaces.IProdutoDAO;
 import edu.udesc.rafaelco.ericof.modelo.Produto;
 import edu.udesc.rafaelco.ericof.visao.AdicionarCatalogoVisao;
@@ -16,13 +17,18 @@ import edu.udesc.rafaelco.ericof.visao.AdicionarCatalogoVisao;
 public class AdicionarCatalogoControlador{
     private Produto modelo;
     private AdicionarCatalogoVisao visao;
-    private final IProdutoDAO dao;
+    private ICatalogoDAO dao;
     
-    public AdicionarCatalogoControlador(IProdutoDAO dao,Produto p,AdicionarCatalogoVisao visao, boolean ehEditavel) {
-        this.dao = dao;
+    public AdicionarCatalogoControlador(ICatalogoDAO dao,Produto p,AdicionarCatalogoVisao visao, boolean ehEditavel) {
         this.modelo = p;
         this.visao = visao;
+        this.dao = dao;
+        visao.popularCatalgo();
+        ativarAcoes();
     }
+    
+        
+    
     
     public void ativarAcoes() {
         System.out.println("sem funcionar os botões");

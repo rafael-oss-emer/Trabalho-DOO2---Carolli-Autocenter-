@@ -21,13 +21,14 @@ public class CatDAO implements ICatalogoDAO {
     private static Set<String> filtro = new HashSet();
     
     @Override
-    public boolean cadastrarCatalogo(Catalogo catalogo){
+    public boolean cadastrarCatalogo(Catalogo catalogo) throws CatalogoException{
         if(catalogo.getId() == 0){
             //excecao
-            return false;
+            throw new CatalogoException("Id invalido!");
         }else 
             if(filtro.contains(catalogo.getCatalogo())){
-               return false;
+                //excecao
+                throw new CatalogoException("Catalogo já cadastrado!");
         }
         else{
             banco.put(catalogo.getId(), catalogo);

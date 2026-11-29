@@ -4,6 +4,7 @@
  */
 package edu.udesc.rafaelco.ericof.interfaces;
 
+import edu.udesc.rafaelco.ericof.Excecao.CatalogoException;
 import edu.udesc.rafaelco.ericof.modelo.Catalogo;
 import java.util.Map;
 import java.util.Set;
@@ -13,7 +14,8 @@ import java.util.Set;
  * @author ossem
  */
 public interface ICatalogoDAO {
-    public boolean cadastrarCatalogo(Catalogo catalogo);
+    public boolean cadastrarCatalogo(Catalogo catalogo) throws CatalogoException;
+    //falta apagar, editar...
     public Catalogo buscar(int id);
     public Map<Integer, Catalogo> buscarTodos();
     public Set<String> listarTiposUnicos();

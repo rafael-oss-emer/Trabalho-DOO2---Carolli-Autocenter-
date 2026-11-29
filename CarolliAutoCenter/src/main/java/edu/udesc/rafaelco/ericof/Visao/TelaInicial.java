@@ -4,6 +4,7 @@
  */
 package edu.udesc.rafaelco.ericof.Visao;
 
+import edu.udesc.rafaelco.ericof.Controlador.CatalogoController;
 import edu.udesc.rafaelco.ericof.Controlador.EstoqueController;
 import edu.udesc.rafaelco.ericof.Controlador.ProdutoController;
 import edu.udesc.rafaelco.ericof.controlador.CatalogoControlador;
@@ -43,12 +44,11 @@ public class TelaInicial extends javax.swing.JFrame {
     }
     
     private void acaoCatalogo() {
-        CatalogoVisao visao = new CatalogoVisao();
-        ICatalogoDAO daoCatalogo = new CatDAO();
-        IProdutoDAO daoProduto = new ProdutoDAO();
+        EditarCatalogoVisao visao = new EditarCatalogoVisao();
+        ICatalogoDAO dao = new CatDAO();
         
         //precisa de produto pois os produtos serão adicionados ao catalogo
-        CatalogoControlador controlador = new CatalogoControlador(daoCatalogo, daoProduto, visao);
+        CatalogoController controlador = new CatalogoController(visao, dao);
         controlador.ficarVisivel();
         
     }

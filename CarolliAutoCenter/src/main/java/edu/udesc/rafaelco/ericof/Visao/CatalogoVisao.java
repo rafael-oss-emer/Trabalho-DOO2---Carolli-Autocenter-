@@ -27,8 +27,6 @@ public class CatalogoVisao extends javax.swing.JFrame {
     public CatalogoVisao() {
         initComponents();
         popularCategoria();
-        popularCatalogo();
-        
         modelo = (DefaultTableModel) tabelaProdutos.getModel();
     }
         
@@ -43,39 +41,20 @@ public class CatalogoVisao extends javax.swing.JFrame {
         
     }
     
-    public void popularCatalogo(){
-        cbCatalogo.removeAllItems();
-        
-        cbCatalogo.addItem("Todos");
-        cbCatalogo.addItem("Promoção");
-        cbCatalogo.addItem("Itens em Destaque");
-        cbCatalogo.addItem("Popular");
-        cbCatalogo.addItem("Lançamentos");
-    }
-    
     //gets/sets
     public String getBuscar(){
         return tfBuscar.getText();
-    }
-    
-    public String getCatalogo(){
-        return (String) cbCatalogo.getSelectedItem();
     }
     
     public String getCategoria(){
         return (String) cbCategoria.getSelectedItem();
     }
     
-    public int getLinhaSelecionada(){
-        int linha = tabelaProdutos.getSelectedRow();
-        return Integer.parseInt(tabelaProdutos.getValueAt(linha, 0).toString());
-    }
+    
     
     public void limparCampos(){
         tfBuscar.setText("");
     }
-    
-    
     
     //acao botoes
     
@@ -83,10 +62,9 @@ public class CatalogoVisao extends javax.swing.JFrame {
         btnPesquisa.addActionListener(acao);
     }
     
-    public void addAcaoBotaoAdicionarAoCatalogo(ActionListener acao){
+    public void addAcaoAdicionarCatalogo(ActionListener acao){
         btnAdicionarCatalogo.addActionListener(acao);
     }
-    
     
     public void addAcaoBotaoAtualizar(ActionListener acao){
         btnAtualizarCatalogo.addActionListener(acao);
@@ -109,6 +87,14 @@ public class CatalogoVisao extends javax.swing.JFrame {
         return 5;
     }
     
+    public int getLinhaSelecionada(){
+        int linha = tabelaProdutos.getSelectedRow();
+        if(linha <0){
+            return linha;
+        }
+        return Integer.parseInt(tabelaProdutos.getValueAt(linha, 0).toString());
+    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -122,9 +108,7 @@ public class CatalogoVisao extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         btnPesquisa = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
         cbCategoria = new javax.swing.JComboBox<>();
-        cbCatalogo = new javax.swing.JComboBox<>();
         scTabela = new javax.swing.JScrollPane();
         tabelaProdutos = new javax.swing.JTable();
         btnAdicionarCatalogo = new javax.swing.JButton();
@@ -138,11 +122,7 @@ public class CatalogoVisao extends javax.swing.JFrame {
 
         jLabel2.setText("Categoria");
 
-        jLabel3.setText("Catalogo");
-
         cbCategoria.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        cbCatalogo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         tabelaProdutos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -194,22 +174,18 @@ public class CatalogoVisao extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(15, 15, 15)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(btnAdicionarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnEditarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnAtualizarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addComponent(scTabela)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(btnAdicionarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(btnEditarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnAtualizarCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addComponent(jLabel2)
                                     .addComponent(cbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(cbCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel3)))
-                            .addComponent(scTabela))))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -222,13 +198,9 @@ public class CatalogoVisao extends javax.swing.JFrame {
                     .addComponent(btnPesquisa)
                     .addComponent(tfBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel3))
+                .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cbCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(cbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(scTabela, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -252,11 +224,9 @@ public class CatalogoVisao extends javax.swing.JFrame {
     private javax.swing.JButton btnAtualizarCatalogo;
     private javax.swing.JButton btnEditarCatalogo;
     private javax.swing.JButton btnPesquisa;
-    private javax.swing.JComboBox<String> cbCatalogo;
     private javax.swing.JComboBox<String> cbCategoria;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JScrollPane scTabela;
     private javax.swing.JTable tabelaProdutos;
     private javax.swing.JTextField tfBuscar;

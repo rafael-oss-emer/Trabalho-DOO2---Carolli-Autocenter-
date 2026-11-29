@@ -34,22 +34,22 @@ public class CatalogoControlador{
     
     //ações dos botoões
     private void adicionatCatalogo() throws CatalogoException{
+        //seleciona a linha
         int linha = visao.getLinhaSelecionada();
+        //verifica se selecionou a linha
             if (linha != -1) {
-                
-                Catalogo c = daoCatalogo.buscar(linha);
                 modelo = daoProduto.buscar(linha);
                 
-                if(!c.getCatalogo().equalsIgnoreCase("")){
-                    throw new CatalogoException("Catalogo não está vazio!");
-                }
+                //vai ter mais uma exceção pois precisa verificar se já está em um catalogo, se sim perguntar se quer editar
                 
-                if(modelo.getQuantidade() < 1){
-                    throw new CatalogoException("Estoque 0!");
-                }
-                
+                if(modelo == null){
+                    //exceção, produto não encontrado
+                    throw new CatalogoException("Produto não encontrado!");
+                }  
+                //instancia e exibe a tela
                 AdicionarCatalogoVisao visao = new AdicionarCatalogoVisao();
-                AdicionarCatalogoControlador addCatalogoControlador = new AdicionarCatalogoControlador(daoProduto,modelo,visao,false);
+                //as informações do produto que será atrelado ao catalogo vai estar no modelo, o daoCatalogo passa pois vai criar uma instancia na tabela e atrelará elas
+                AdicionarCatalogoControlador addCatalogoControlador = new AdicionarCatalogoControlador(daoCatalogo,modelo,visao,false);
                 addCatalogoControlador.ficarVisivel();
         }
             else{
@@ -79,7 +79,6 @@ public class CatalogoControlador{
             }
         }
     
-   
     private void pesquisaCatalogo() throws CatalogoException{
 //         List<Produto> listaPesquisa = dao.buscaGeral(visao.getBuscar());
 //         visao.limparTabela();
@@ -111,10 +110,8 @@ public class CatalogoControlador{
 //        }         
     }
     
-    
-    
     public void ativarAcoes() {
-        visao.addAcaoBotaoAdicionarAoCatalogo((e) -> {
+        visao.addAcaoAdicionarCatalogo((e) -> {
             try {
                 adicionatCatalogo();
             } catch (CatalogoException ex) {

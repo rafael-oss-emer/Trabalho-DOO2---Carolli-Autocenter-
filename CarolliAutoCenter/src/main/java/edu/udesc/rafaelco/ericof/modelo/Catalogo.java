@@ -4,6 +4,8 @@
  */
 package edu.udesc.rafaelco.ericof.modelo;
 
+import edu.udesc.rafaelco.ericof.Excecao.CatalogoException;
+
 /**
  *
  * @author ossem
@@ -11,11 +13,19 @@ package edu.udesc.rafaelco.ericof.modelo;
 public class Catalogo{
     private int id;
     private String catalogo;
-    private static int geradorCodigo =0;
+    private String descricao;
+    private static int geradorCodigo = 1;
     
-    public Catalogo(int id, String catalogo){
+    public Catalogo(String catalogo, String descricao){
         this.catalogo = catalogo;
+        this.descricao = descricao;
         this.id = geradorCodigo++;
+    }
+    
+    public Catalogo(int id, String catalogo, String descricao){
+        this.catalogo = catalogo;
+        this.descricao = descricao;
+        this.id = id;
     }
 
     public int getId() {
@@ -25,7 +35,22 @@ public class Catalogo{
         return catalogo;
     }
 
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
     public void setCatalogo(String catalogo) {
         this.catalogo = catalogo;
-    }    
+    }
+
+    public void validar() throws CatalogoException{
+        if(this.catalogo.isBlank()){
+            //exceção
+            throw new CatalogoException("Catalogo não pode estar vazio!");
+        }
+    }     
 }
