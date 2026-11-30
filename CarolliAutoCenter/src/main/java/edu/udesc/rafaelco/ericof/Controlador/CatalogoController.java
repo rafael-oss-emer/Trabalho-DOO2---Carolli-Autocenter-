@@ -11,6 +11,7 @@ import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.modelo.Catalogo;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import javax.swing.JOptionPane;
 
 /**
@@ -116,6 +117,28 @@ public class CatalogoController {
         }
     }
     
+    private void pesquisarCatalogo() throws CatalogoException{
+        //resgata o que foi inserido no campo
+        String pesquisa = visao.getPesquisa();
+        //procura no banco
+        Map<Integer,Catalogo> catalogosAchados = dao.buscarGeral(pesquisa);
+        //retorna se encontrar
+        if(catalogosAchados.isEmpty()){
+            //exceção
+            throw new CatalogoException("Nenhum catalogo encontrado ou relacionado ao termo de busca!");
+        }
+        //limpar a tabela
+        visao.limparTabela();
+        
+        //reconstroir
+        catalogosAchados.forEach((id,modelo)->{
+            Object[] tabela = {
+                modelo.getId(),
+                modelo.getCatalogo()
+            };
+            visao.addLinha(tabela);
+        });
+    }
     
     
     private void ativarAcoes(){
@@ -136,6 +159,13 @@ public class CatalogoController {
             try {
                 editarCatalogo();
             } catch (CatalogoException ex){
+                JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
+        });
+        visao.addPesquisarCatalogo((e) -> {
+            try {
+                pesquisarCatalogo();
+            } catch (CatalogoException ex) {
                 JOptionPane.showMessageDialog(null, ex.getMessage());
             }
         });

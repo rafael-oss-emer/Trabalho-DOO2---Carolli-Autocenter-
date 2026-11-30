@@ -20,4 +20,5 @@ public interface ICatalogoDAO {
     public Catalogo buscar(int id);
     public Map<Integer, Catalogo> buscarTodos();
     public Set<String> listarTiposUnicos();
+    public Map<Integer, Catalogo> buscarGeral(String busca);
 }
