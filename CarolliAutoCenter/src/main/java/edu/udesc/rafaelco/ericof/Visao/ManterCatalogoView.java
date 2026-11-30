@@ -12,14 +12,14 @@ import javax.swing.table.TableModel;
  *
  * @author ossem
  */
-public class ManterCatalogoVisao extends javax.swing.JFrame {
+public class ManterCatalogoView extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManterCatalogoVisao.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManterCatalogoView.class.getName());
     private DefaultTableModel modelo;
     /**
      * Creates new form EditarCatalogoVisao
      */
-    public ManterCatalogoVisao() {
+    public ManterCatalogoView() {
         initComponents();
         modelo = (DefaultTableModel) tabelaCatalogo.getModel();
     }

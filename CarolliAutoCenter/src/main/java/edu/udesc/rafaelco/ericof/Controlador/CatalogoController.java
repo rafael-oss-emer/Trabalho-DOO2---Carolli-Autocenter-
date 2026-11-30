@@ -6,7 +6,7 @@ package edu.udesc.rafaelco.ericof.Controlador;
 
 import edu.udesc.rafaelco.ericof.Excecao.CatalogoException;
 import edu.udesc.rafaelco.ericof.Visao.CriarCatalogoView;
-import edu.udesc.rafaelco.ericof.Visao.ManterCatalogoVisao;
+import edu.udesc.rafaelco.ericof.Visao.ManterCatalogoView;
 import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.modelo.Catalogo;
 import java.util.List;
@@ -19,11 +19,11 @@ import javax.swing.JOptionPane;
  * @author ossem
  */
 public class CatalogoController {
-    private ManterCatalogoVisao visao;
+    private ManterCatalogoView visao;
     private Catalogo modelo;
     private ICatalogoDAO dao;
 
-    public CatalogoController(ManterCatalogoVisao visao, Catalogo modelo, ICatalogoDAO dao) {
+    public CatalogoController(ManterCatalogoView visao, Catalogo modelo, ICatalogoDAO dao) {
         this.visao = visao;
         this.modelo = modelo;
         this.dao = dao;
@@ -32,7 +32,7 @@ public class CatalogoController {
         atualizarCatalogo();
     }
     
-    public CatalogoController(ManterCatalogoVisao visao, ICatalogoDAO dao) {
+    public CatalogoController(ManterCatalogoView visao, ICatalogoDAO dao) {
         this.visao = visao;
         this.dao = dao;
         

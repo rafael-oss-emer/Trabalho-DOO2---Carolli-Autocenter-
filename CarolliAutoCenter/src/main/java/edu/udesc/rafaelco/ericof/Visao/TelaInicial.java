@@ -7,12 +7,10 @@ package edu.udesc.rafaelco.ericof.Visao;
 import edu.udesc.rafaelco.ericof.Controlador.CatalogoController;
 import edu.udesc.rafaelco.ericof.Controlador.EstoqueController;
 import edu.udesc.rafaelco.ericof.Controlador.ProdutoController;
-import edu.udesc.rafaelco.ericof.controlador.CatalogoControlador;
 import edu.udesc.rafaelco.ericof.dao.CatDAO;
 import edu.udesc.rafaelco.ericof.dao.ProdutoDAO;
 import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.interfaces.IProdutoDAO;
-import edu.udesc.rafaelco.ericof.visao.CatalogoVisao;
 import java.awt.event.ActionListener;
 
 /**
@@ -44,7 +42,7 @@ public class TelaInicial extends javax.swing.JFrame {
     }
     
     private void acaoCatalogo() {
-        ManterCatalogoVisao visao = new ManterCatalogoVisao();
+        ManterCatalogoView visao = new ManterCatalogoView();
         ICatalogoDAO dao = new CatDAO();
         
         //precisa de produto pois os produtos serão adicionados ao catalogo
