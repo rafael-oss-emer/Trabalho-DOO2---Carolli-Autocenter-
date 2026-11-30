@@ -64,6 +64,23 @@ public class CatalogoController {
         cadastro.ficarVisivel();
     }
     
+    private void editarCatalogo() throws CatalogoException{
+        //seleciona linha
+        int linha = visao.getLinhaSelecionada();
+        
+        //verificia se tá selecionada
+        if(linha > 0){
+            modelo = dao.buscar(linha);
+            
+            //instancia a tela de criar catalogo com as informações e passa ehEditar por conta da ação do botão 
+            CriarCatalogoView visaoCadastrar = new CriarCatalogoView();
+            CadastrarCatalogoController cadastro = new CadastrarCatalogoController(visaoCadastrar,modelo, dao,true);
+            cadastro.ficarVisivel();
+        }else{
+              throw new CatalogoException("Nenhum catalogo selecionado!");
+            }
+    }
+    
     private void excluirCatalogo() throws CatalogoException{
         //seleciona linha
         int linha = visao.getLinhaSelecionada();
@@ -99,23 +116,7 @@ public class CatalogoController {
         }
     }
     
-    private void editarCatalogo() throws CatalogoException{
-        //seleciona linha
-        int linha = visao.getLinhaSelecionada();
-        
-        //verificia se tá selecionada
-        if(linha > 0){
-            modelo = dao.buscar(linha);
-            
-            //instancia a tela de criar catalogo com as informações e passa ehEditar por conta da ação do botão 
-            CriarCatalogoView visaoCadastrar = new CriarCatalogoView();
-            CadastrarCatalogoController cadastro = new CadastrarCatalogoController(visaoCadastrar,modelo, dao,true);
-            cadastro.ficarVisivel();
-            
-        }else{
-              throw new CatalogoException("Nenhum catalogo selecionado!");
-            }
-    }
+    
     
     private void ativarAcoes(){
         visao.addAtualizarCatalogo((e) -> {

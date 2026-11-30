@@ -69,16 +69,18 @@ public class CatDAO implements ICatalogoDAO {
            if((catalogoAntigo.getCatalogo().equalsIgnoreCase("")) || (catalogoNovo.getCatalogo().equalsIgnoreCase(""))){
                throw new CatalogoException("Nenhum catalogo foi selecionado para editar!");
            }
-           
+            //aqui serve só pra receber o id do catalogo cadastrado
             Catalogo catalogoBanco = banco.get(catalogoAntigo.getId());
     
             if (catalogoBanco == null) {
                 throw new CatalogoException("Catálogo não encontrado no banco de dados!");
             }
             
+            //aqui atrubui as informações novas do catalogo editado
             catalogoBanco.setCatalogo(catalogoNovo.getCatalogo());
             catalogoBanco.setDescricao(catalogoNovo.getDescricao());
-           return true;
+            banco.put(catalogoBanco.getId(), catalogoBanco);
+            return true;
            
     }
     
