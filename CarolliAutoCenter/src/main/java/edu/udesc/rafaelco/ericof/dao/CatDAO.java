@@ -69,9 +69,12 @@ public class CatDAO implements ICatalogoDAO {
 
     @Override
     public boolean editarCatalogo(Catalogo catalogoAntigo, Catalogo catalogoNovo)throws CatalogoException {
-           if((catalogoAntigo.getCatalogo().equalsIgnoreCase("")) || (catalogoNovo.getCatalogo().equalsIgnoreCase(""))){
-               throw new CatalogoException("Nenhum catalogo foi selecionado para editar!");
-           }
+            if (catalogoAntigo == null || catalogoNovo == null || 
+                catalogoAntigo.getCatalogo() == null || catalogoNovo.getCatalogo() == null ||
+                catalogoAntigo.getCatalogo().isBlank() || catalogoNovo.getCatalogo().isBlank()) {
+                throw new CatalogoException("Nenhum catálogo foi selecionado para editar!");
+            }
+
             //aqui serve só pra receber o id do catalogo cadastrado
             Catalogo catalogoBanco = banco.get(catalogoAntigo.getId());
     
@@ -82,14 +85,14 @@ public class CatDAO implements ICatalogoDAO {
             //mantem o filtro atualizado se não exisitir o catalogo
             String catalogoEditado = catalogoNovo.getCatalogo().trim().toLowerCase();
             String catalogoSelecionado = catalogoAntigo.getCatalogo().trim().toLowerCase();
-            
-            if(!filtro.contains(catalogoEditado)){
-                filtro.remove(catalogoSelecionado);
-                filtro.add(catalogoEditado);
-            }else{
-                throw new CatalogoException("Catálogo "+ catalogoEditado + " já existe!");
+            if(!catalogoEditado.equalsIgnoreCase(catalogoSelecionado)){
+                if(!filtro.contains(catalogoEditado)){
+                    filtro.remove(catalogoSelecionado);
+                    filtro.add(catalogoEditado);
+                }else{
+                    throw new CatalogoException("Catálogo "+ catalogoEditado + " já existe!");
+                }
             }
-            
             //aqui atrubui as informações novas do catalogo editado
             catalogoBanco.setCatalogo(catalogoEditado);
             catalogoBanco.setDescricao(catalogoNovo.getDescricao());
