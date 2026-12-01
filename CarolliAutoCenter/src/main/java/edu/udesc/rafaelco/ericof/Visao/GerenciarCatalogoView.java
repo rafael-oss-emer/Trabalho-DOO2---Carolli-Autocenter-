@@ -44,6 +44,10 @@ public class GerenciarCatalogoView extends javax.swing.JFrame {
         btnAdicionarAoCatalogo.addActionListener(acao);
     }
     
+    public void addRemoverDoCatalogo(ActionListener acao){
+        btnRemoverDoCatalogo.addActionListener(acao);
+    }
+    
     //tabela
     public void addLinha(Object[] linha){
         modelo.addRow(linha);
@@ -81,7 +85,7 @@ public class GerenciarCatalogoView extends javax.swing.JFrame {
         btnBuscar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tabelaProdutos = new javax.swing.JTable();
-        jButton2 = new javax.swing.JButton();
+        btnRemoverDoCatalogo = new javax.swing.JButton();
         btnAdicionarAoCatalogo = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
@@ -103,7 +107,7 @@ public class GerenciarCatalogoView extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tabelaProdutos);
 
-        jButton2.setText("Remover do Catalogo");
+        btnRemoverDoCatalogo.setText("Remover do Catalogo");
 
         btnAdicionarAoCatalogo.setText("Adicionar ao Catalogo");
 
@@ -124,7 +128,7 @@ public class GerenciarCatalogoView extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton2)
+                        .addComponent(btnRemoverDoCatalogo)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnAdicionarAoCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
@@ -153,7 +157,7 @@ public class GerenciarCatalogoView extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2)
+                    .addComponent(btnRemoverDoCatalogo)
                     .addComponent(btnAdicionarAoCatalogo)
                     .addComponent(jButton5))
                 .addGap(15, 15, 15))
@@ -169,8 +173,8 @@ public class GerenciarCatalogoView extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdicionarAoCatalogo;
     private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnRemoverDoCatalogo;
     private javax.swing.JComboBox<Catalogo> cbCatalogo;
-    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

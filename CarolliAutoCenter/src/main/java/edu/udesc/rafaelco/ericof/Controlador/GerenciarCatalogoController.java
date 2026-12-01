@@ -34,6 +34,43 @@ public class GerenciarCatalogoController {
         ativarAcoes();
     }
     
+    //principais
+    private void adicionarAoCatalogo(){
+    int id = visao.getLinhaSelecionada();
+    Catalogo catalogoSelecionado = visao.getCatalogoSelecionado();
+
+    if (id != -1 && catalogoSelecionado != null) {
+        Produto p = dao.buscar(id);
+        if (p != null) {
+            p.setFkCatalogo(catalogoSelecionado.getId());
+            if (dao.atualizarProduto(p)) {
+                JOptionPane.showMessageDialog(null, "Produto adicionado ao catalogo com sucesso!");
+                atualizarCatalogo();
+            }
+        }
+    } else {
+        JOptionPane.showMessageDialog(null, "Selecione um produto e um catálogo válidos!");
+    }
+}
+    
+    private void removerDoCatalogo(){
+        int id = visao.getLinhaSelecionada();
+
+    if (id != -1) {
+        Produto p = dao.buscar(id);
+        if (p != null) {
+            p.setFkCatalogo(0);
+            if (dao.atualizarProduto(p)){
+                JOptionPane.showMessageDialog(null, "Produto removido do catalogo com sucesso!");
+                atualizarCatalogo();
+            }
+        }
+    } else {
+        JOptionPane.showMessageDialog(null, "Selecione um produto válido!");
+    }
+    }
+    
+    //auxiliares
     private void atualizarComboboxCatalogo(){
         //recuperar os catalogo
         List<Produto> lista;
@@ -92,6 +129,8 @@ public class GerenciarCatalogoController {
                 //exceção
                 break;
             case 0:
+                //tem que ser um buscar que mostre apenas 
+                //os produtos daquele catalogo
                 lista = dao.buscarTodosProdutos();
     
                 visao.limparTabela();
@@ -127,25 +166,6 @@ public class GerenciarCatalogoController {
         }
     }
 
-    private void adicionarAoCatalogo() {
-    int id = visao.getLinhaSelecionada();
-    Catalogo catalogoSelecionado = visao.getCatalogoSelecionado();
-
-    if (id != -1 && catalogoSelecionado != null) {
-        Produto p = dao.buscar(id);
-        if (p != null) {
-            p.setFkCatalogo(catalogoSelecionado.getId());
-            if (dao.atualizarProduto(p)) {
-                JOptionPane.showMessageDialog(null, "Produto adicionado ao catalogo com sucesso!");
-                atualizarCatalogo();
-            }
-        }
-    } else {
-        JOptionPane.showMessageDialog(null, "Selecione um produto e um catálogo válidos!");
-    }
-}
-
-    
     private void atualizarCatalogo(){
         //recuperar os produtos relacionados ao catalogo
         List<Produto> lista = dao.buscarTodosProdutos();
@@ -166,12 +186,16 @@ public class GerenciarCatalogoController {
         });
     }
     
+    //padroes
     private void ativarAcoes(){
         visao.addAcaoBuscar((e) -> {
             buscarProdutosCatalogo();
         });
         visao.addAcaoAdicionarAoCatalogo((e) -> {
             adicionarAoCatalogo();
+        });
+        visao.addRemoverDoCatalogo((e) -> {
+            removerDoCatalogo();
         });
     }
     
