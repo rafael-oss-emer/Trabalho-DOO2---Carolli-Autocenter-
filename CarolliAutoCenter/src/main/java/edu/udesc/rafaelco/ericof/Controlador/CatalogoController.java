@@ -5,6 +5,8 @@
 package edu.udesc.rafaelco.ericof.Controlador;
 
 import edu.udesc.rafaelco.ericof.Visao.CatalogosView;
+import edu.udesc.rafaelco.ericof.Visao.GerenciarCatalogoView;
+import edu.udesc.rafaelco.ericof.Visao.ManterCatalogoView;
 import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.modelo.Catalogo;
 import java.util.Map;
@@ -49,12 +51,28 @@ public class CatalogoController {
         });
     }
     
+    private void gerenciarCatalogo(){
+        int linha = visao.getLinhaSelecionada();
+        GerenciarCatalogoView gerenciarVisao = new GerenciarCatalogoView();
+        if( linha > 0){
+            modelo = dao.buscar(linha);
+            //instancia a visao e o controlador
+            GerenciarCatalogoController gerenciarControlador = new GerenciarCatalogoController(modelo, dao, gerenciarVisao);
+            gerenciarControlador.ficarVisivel();
+        }else{
+           //exceção
+        }
+    }
+    
     public void ficarVisivel(){
         visao.setVisible(true);
     }
     
     private void ativarAcoes(){
         atualizarCatalogo();
+        visao.addAcaoGerenciarCatalogo((e) -> {
+            gerenciarCatalogo();
+        });
     }
     
 }

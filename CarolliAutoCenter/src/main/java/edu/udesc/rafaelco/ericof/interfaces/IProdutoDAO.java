@@ -20,6 +20,8 @@ public interface IProdutoDAO {
     
     Produto buscar(int codigo);
     
+    List<Produto> buscarCatalogo(int codBusca);
+            
     boolean apagar(Produto p);
     
     List<Produto> buscarTodosProdutos();

@@ -9,6 +9,7 @@ import edu.udesc.rafaelco.ericof.Controlador.ManterCatalogoController;
 import edu.udesc.rafaelco.ericof.Controlador.EstoqueController;
 import edu.udesc.rafaelco.ericof.Controlador.ProdutoController;
 import edu.udesc.rafaelco.ericof.dao.CatDAO;
+import edu.udesc.rafaelco.ericof.dao.Conexao;
 import edu.udesc.rafaelco.ericof.dao.ProdutoDAO;
 import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.interfaces.IProdutoDAO;
@@ -27,6 +28,7 @@ public class TelaInicial extends javax.swing.JFrame {
      */
     public TelaInicial() {
         initComponents();
+        Conexao.criarBanco();
         BT_Estoque.addActionListener(e -> acaoEstoque());
         BT_Manter_Catalogo.addActionListener(e -> acaoManterCatalogo());
         BT_Catalogo.addActionListener(e -> acaoCatalogo());

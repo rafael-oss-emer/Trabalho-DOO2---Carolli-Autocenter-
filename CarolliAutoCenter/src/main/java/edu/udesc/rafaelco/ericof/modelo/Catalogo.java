@@ -52,5 +52,8 @@ public class Catalogo{
             //exceção
             throw new CatalogoException("Catalogo não pode estar vazio!");
         }
-    }     
+    }    
+    public String toString(){
+        return getCatalogo();
+    }
 }

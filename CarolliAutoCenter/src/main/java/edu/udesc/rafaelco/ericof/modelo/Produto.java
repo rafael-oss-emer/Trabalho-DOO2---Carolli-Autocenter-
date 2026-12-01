@@ -18,7 +18,22 @@ public class Produto implements Comparable<Produto>{
     private String categoria;
     private int quantidade;
     
+    private int fkCatalogo; 
+    
     private float valor = 0.00f;
+    
+    //serve apenas para os teste em memória
+    public Produto(int id, String nome, String tamanho, String descricao, String categoria, int quantidade, float valor, int fkCatalogo) {
+        this.id = id;
+        this.nome = nome;
+        this.tamanho = tamanho;
+        this.valor = valor;
+        this.descricao=descricao;
+        this.categoria=categoria;
+        this.quantidade=quantidade;
+        
+        this.fkCatalogo = 1;
+    }
     
     //esse construtor apenas pra quando vir de banco de dados
     public Produto(int id, String nome, String tamanho, String descricao, String categoria, int quantidade, float valor) {
@@ -67,6 +82,14 @@ public class Produto implements Comparable<Produto>{
     public float getValor() {
         return valor;
     }
+    
+    public int getFkCatalogo() {
+        return fkCatalogo;
+    }
+
+    public void setFkCatalogo(int fkCatalogo) {
+        this.fkCatalogo = fkCatalogo;
+    }
 
     public void setId(int id) {
         this.id = id;
@@ -94,8 +117,8 @@ public class Produto implements Comparable<Produto>{
     
     public void setValor(float valor) {
         this.valor = valor;
-    } 
-    
+    }
+
     public void validar() throws ProdutoException{
         
         if(nome==null||nome.isBlank())

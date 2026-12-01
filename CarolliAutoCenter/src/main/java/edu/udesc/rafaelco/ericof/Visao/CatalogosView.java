@@ -4,6 +4,7 @@
  */
 package edu.udesc.rafaelco.ericof.Visao;
 
+import java.awt.event.ActionListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 
@@ -25,7 +26,9 @@ public class CatalogosView extends javax.swing.JFrame {
     
     //ações
     
-    
+    public void addAcaoGerenciarCatalogo(ActionListener acao){
+        btnGerenciar.addActionListener(acao);
+    }
     
     
     //gets
