@@ -65,28 +65,23 @@ public class CadastrarCatalogoController {
     String catalogoRec = visao.getCatalogo();
     String descricaoRec = visao.getDescricao();
     
-    // Cria um objeto temporário para não estragar o "modelo" original caso dê erro
     Catalogo catalogoNovo = new Catalogo(catalogoRec, descricaoRec);
     
     try {
         catalogoNovo.validar();
         
-        // Passa o "modelo" (que ainda é o antigo) e o "catalogoNovo"
         dao.editarCatalogo(this.modelo, catalogoNovo);
         
-        // Só atualiza o atributo da classe DEPOIS que deu tudo certo
         this.modelo = catalogoNovo; 
-        
         
         JOptionPane.showMessageDialog(null, "Catalogo editado com sucesso!");
         visao.limparCampos();
-        visao.setVisible(false); // Recomendado fechar a tela após editar
+        visao.setVisible(false); 
+        
     } catch (CatalogoException ex) {
         JOptionPane.showMessageDialog(null, ex.getMessage());
     }
 }
-
-    
     private void cancelarCadastro(){
         visao.limparCampos();
         visao.setVisible(false);

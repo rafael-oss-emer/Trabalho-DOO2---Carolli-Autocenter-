@@ -4,6 +4,7 @@
  */
 package edu.udesc.rafaelco.ericof.Controlador;
 
+import edu.udesc.rafaelco.ericof.Excecao.CatalogoException;
 import edu.udesc.rafaelco.ericof.Visao.GerenciarCatalogoView;
 import edu.udesc.rafaelco.ericof.dao.ProdutoDAO;
 import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
@@ -36,7 +37,7 @@ public class GerenciarCatalogoController {
     }
     
     //principais
-    private void adicionarAoCatalogo(){
+    private void adicionarAoCatalogo() throws CatalogoException{
     int id = visao.getLinhaSelecionada();
     Catalogo catalogoSelecionado = visao.getCatalogoSelecionado();
 
@@ -45,16 +46,21 @@ public class GerenciarCatalogoController {
         if (p != null) {
             p.setFkCatalogo(catalogoSelecionado.getId());
             if (dao.atualizarProduto(p)) {
-                JOptionPane.showMessageDialog(null, "Produto adicionado ao catalogo com sucesso!");
-                atualizarCatalogo();
+                throw new CatalogoException("Produto adicionado ao catalogo com sucesso!");
             }
+            atualizarCatalogo();
         }
-    } else {
-        JOptionPane.showMessageDialog(null, "Selecione um produto e um catálogo válidos!");
+        else{
+            throw new CatalogoException("Produto não encontrado!");
+        }
+    } 
+    else {
+        throw  new CatalogoException("Selecione um produto e um catálogo válidos!");
     }
-}
     
-    private void removerDoCatalogo(){
+    }
+    
+    private void removerDoCatalogo()throws CatalogoException{
         int id = visao.getLinhaSelecionada();
 
     if (id != -1) {
@@ -62,12 +68,12 @@ public class GerenciarCatalogoController {
         if (p != null) {
             p.setFkCatalogo(0);
             if (dao.atualizarProduto(p)){
-                JOptionPane.showMessageDialog(null, "Produto removido do catalogo com sucesso!");
-                atualizarCatalogo();
+                throw new CatalogoException("Produto removido do catalogo com sucesso!");
             }
+            atualizarCatalogo();
         }
     } else {
-        JOptionPane.showMessageDialog(null, "Selecione um produto válido!");
+        throw new CatalogoException("Selecione um produto válido!");
     }
     }
     
@@ -120,15 +126,14 @@ public class GerenciarCatalogoController {
             }       
     }
     
-    private void buscarProdutosCatalogo() {
+    private void buscarProdutosCatalogo()throws CatalogoException{
         Catalogo idCatalogoSelecionado = visao.getCatalogoSelecionado();
-        
         List<Produto> lista;
         
         switch(idCatalogoSelecionado.getId()){
             case -1:
-                //exceção
-                break;
+                //funciona como break
+                throw new CatalogoException("Selecione um catalogo para gerenciar!");
             case 0:
                 //tem que ser um buscar que mostre apenas 
                 //os produtos daquele catalogo
@@ -166,7 +171,7 @@ public class GerenciarCatalogoController {
             break;
         }
     }
-
+    
     private void atualizarCatalogo(){
         //recuperar os produtos relacionados ao catalogo
         List<Produto> lista = dao.buscarProdutoSemCatalogo();
@@ -190,13 +195,25 @@ public class GerenciarCatalogoController {
     //padroes
     private void ativarAcoes(){
         visao.addAcaoBuscar((e) -> {
-            buscarProdutosCatalogo();
+            try {
+                buscarProdutosCatalogo();
+            } catch (CatalogoException ex) {
+                JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
         });
         visao.addAcaoAdicionarAoCatalogo((e) -> {
-            adicionarAoCatalogo();
+            try {
+                adicionarAoCatalogo();
+            } catch (CatalogoException ex) {
+                JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
         });
         visao.addRemoverDoCatalogo((e) -> {
-            removerDoCatalogo();
+            try {
+                removerDoCatalogo();
+            } catch (CatalogoException ex) {
+                JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
         });
     }
     
