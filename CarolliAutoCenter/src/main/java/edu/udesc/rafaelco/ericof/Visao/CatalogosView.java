@@ -22,6 +22,7 @@ public class CatalogosView extends javax.swing.JFrame {
     public CatalogosView() {
         initComponents();
         modelo = (DefaultTableModel) tabelaCatalogo.getModel();
+        setLocationRelativeTo(null);
     }
     
     //ações

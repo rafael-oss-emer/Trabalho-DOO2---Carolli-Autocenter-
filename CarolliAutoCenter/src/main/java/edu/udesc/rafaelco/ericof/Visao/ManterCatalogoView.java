@@ -22,6 +22,7 @@ public class ManterCatalogoView extends javax.swing.JFrame {
     public ManterCatalogoView() {
         initComponents();
         modelo = (DefaultTableModel) tabelaCatalogo.getModel();
+        setLocationRelativeTo(null);
     }
     
     

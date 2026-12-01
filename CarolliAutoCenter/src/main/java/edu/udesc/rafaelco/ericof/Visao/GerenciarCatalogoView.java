@@ -23,6 +23,7 @@ public class GerenciarCatalogoView extends javax.swing.JFrame {
      */
     public GerenciarCatalogoView() {
         initComponents();
+        setLocationRelativeTo(null);
         modelo = (DefaultTableModel) tabelaProdutos.getModel();
     }
     //sets

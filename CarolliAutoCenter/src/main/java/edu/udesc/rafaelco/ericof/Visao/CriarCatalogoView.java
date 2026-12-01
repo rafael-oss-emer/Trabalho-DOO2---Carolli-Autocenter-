@@ -19,6 +19,7 @@ public class CriarCatalogoView extends javax.swing.JFrame {
      */
     public CriarCatalogoView() {
         initComponents();
+        setLocationRelativeTo(null);
     }
 
     /**
