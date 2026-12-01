@@ -31,6 +31,7 @@ public class GerenciarCatalogoController {
         this.daoCatalogo = dao;
         this.dao = new ProdutoDAO();
         atualizarComboboxCatalogo();
+        atualizarCatalogo();
         ativarAcoes();
     }
     
@@ -131,7 +132,7 @@ public class GerenciarCatalogoController {
             case 0:
                 //tem que ser um buscar que mostre apenas 
                 //os produtos daquele catalogo
-                lista = dao.buscarTodosProdutos();
+                lista = dao.buscarProdutoSemCatalogo();
     
                 visao.limparTabela();
     
@@ -168,7 +169,7 @@ public class GerenciarCatalogoController {
 
     private void atualizarCatalogo(){
         //recuperar os produtos relacionados ao catalogo
-        List<Produto> lista = dao.buscarTodosProdutos();
+        List<Produto> lista = dao.buscarProdutoSemCatalogo();
         
         //limpar a tabela
         visao.limparTabela();

@@ -281,4 +281,36 @@ public class ProdutoDAO implements IProdutoDAO{
         }
         return lista;
     }
+
+    @Override
+    public List<Produto> buscarProdutoSemCatalogo() {
+        Connection conn = Conexao.conectar();
+        String sql = "SELECT * FROM produtos WHERE fkCatalogo IS NULL OR fkCatalogo = 0;";
+        Statement stmt;
+        
+        List<Produto> saida = new ArrayList();
+        
+        try {
+            stmt = conn.createStatement();
+            ResultSet resultado = stmt.executeQuery(sql);
+            
+            while(resultado.next()){
+                int idProd = resultado.getInt("id");
+                String nomeProd = resultado.getString("nome");
+                String tamanhoProd = resultado.getString("tamanho");
+                String descricaoProd = resultado.getString("descricao");
+                String categoriaProd = resultado.getString("categoria");
+                int qtdProd = resultado.getInt("quantidade");
+                float valorProd = resultado.getFloat("valor")/100f; // converte para ter os centavos
+                int catalogoProd = resultado.getInt("fkCatalogo");
+                Produto p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd, catalogoProd);
+                saida.add(p);
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }finally{
+            conn = Conexao.desconectar();
+        }
+        return saida;
+    }
 }
