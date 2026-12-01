@@ -20,33 +20,6 @@ import java.util.List;
  */
 public class ProdutoDAO implements IProdutoDAO{
     
-    private void criarTabela() {
-        Connection conn = Conexao.conectar();
-        String sql= "CREATE TABLE IF NOT EXISTS produtos("
-                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + "nome VARCHAR(100),"
-                + "tamanho VARCHAR(15), "
-                + "descricao VARCHAR(200),"
-                + "categoria VARCHAR(10),"
-                + "quantidade INT,"
-                + "valor INT" //precisa sempre dividir por 100 e multiplicar por 100 quando mexer com valor
-                + ");";
-
-        Statement stmt = null;
-        try{
-            stmt = conn.createStatement();
-            stmt.execute(sql);
-        }catch(Exception ex){
-            ex.printStackTrace();  
-        }finally{
-            conn = Conexao.desconectar();
-        }
-    }
-    
-    public ProdutoDAO(){
-        criarTabela();
-    }
-    
     @Override
     public boolean cadastrarProduto(Produto pCadastro) {
         Connection conn = Conexao.conectar();
@@ -100,7 +73,8 @@ public class ProdutoDAO implements IProdutoDAO{
                 String categoriaProd = resultado.getString("categoria");
                 int qtdProd = resultado.getInt("quantidade");
                 float valorProd = resultado.getFloat("valor") / 100f; // converte para ter os centavos
-                p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
+                int catalogoProd = resultado.getInt("fkCatalogo");
+                p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd, catalogoProd);
            }
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -130,7 +104,8 @@ public class ProdutoDAO implements IProdutoDAO{
                 String categoriaProd = resultado.getString("categoria");
                 int qtdProd = resultado.getInt("quantidade");
                 float valorProd = resultado.getFloat("valor")/100f; // converte para ter os centavos
-                p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
+                int catalogoProd = resultado.getInt("fkCatalogo");
+                p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd, catalogoProd);
            }
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -139,19 +114,18 @@ public class ProdutoDAO implements IProdutoDAO{
         }
         return p;
     }
-
+    
     @Override
-    public List<Produto> buscar(float valorMin, float valorMax) {
-        List<Produto> listaProdutos = new ArrayList();
+    public List<Produto> buscarCatalogo(int codBusca) {
         Connection conn = Conexao.conectar();
-        String sql = "SELECT * FROM produtos WHERE valor >= ? AND valor <= ?;";
+        String sql = "SELECT * FROM produtos WHERE fkCatalogo = ?;";
         PreparedStatement pstmt;
         Produto p = null;
+        List<Produto> saida = new ArrayList();
         
         try {
             pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1,Math.round(valorMin * 100));
-            pstmt.setInt(2,Math.round(valorMax* 100));
+            pstmt.setInt(1, codBusca);
             ResultSet resultado = pstmt.executeQuery();
             
            while(resultado.next()){
@@ -162,17 +136,18 @@ public class ProdutoDAO implements IProdutoDAO{
                 String categoriaProd = resultado.getString("categoria");
                 int qtdProd = resultado.getInt("quantidade");
                 float valorProd = resultado.getFloat("valor")/100f; // converte para ter os centavos
-                p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
-                listaProdutos.add(p);
+                int catalogoProd = resultado.getInt("fkCatalogo");
+                p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd, catalogoProd);
+                saida.add(p);
            }
         } catch (SQLException ex) {
             ex.printStackTrace();
         }finally{
             conn = Conexao.desconectar();
         }
-        return listaProdutos;
+        return saida;
     }
-
+    
     @Override
     public boolean apagar(Produto pBusca) {
         Connection conn = Conexao.conectar();
@@ -213,7 +188,8 @@ public class ProdutoDAO implements IProdutoDAO{
                 String categoriaProd = resultado.getString("categoria");
                 int qtdProd = resultado.getInt("quantidade");
                 float valorProd = resultado.getFloat("valor")/100f; // converte para ter os centavos
-                Produto p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd);
+                int catalogoProd = resultado.getInt("fkCatalogo");
+                Produto p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd, catalogoProd);
                 listaProdutos.add(p);
             }
         } catch (SQLException ex) {
@@ -234,6 +210,7 @@ public class ProdutoDAO implements IProdutoDAO{
             + "descricao = ?, "
             + "categoria = ?, "
             + "quantidade = ?, "
+            + "fkCatalogo = ?,"
             + "valor = ? "
             + "WHERE id = ?;";
 
@@ -245,8 +222,9 @@ public class ProdutoDAO implements IProdutoDAO{
             pstmt.setString(3, produto.getDescricao());
             pstmt.setString(4, produto.getCategoria());
             pstmt.setInt(5, produto.getQuantidade());
-            pstmt.setInt(6, Math.round(produto.getValor() * 100));
-            pstmt.setInt(7, produto.getId());
+            pstmt.setInt(6,produto.getFkCatalogo());
+            pstmt.setInt(7, Math.round(produto.getValor() * 100));
+            pstmt.setInt(8, produto.getId());
 
         return pstmt.executeUpdate() > 0;
 
@@ -258,5 +236,81 @@ public class ProdutoDAO implements IProdutoDAO{
             conn = Conexao.desconectar();
     }
 }
-    
+
+    @Override
+    public List<Produto> buscaGeral(String termoBusca) {
+        Connection conn = Conexao.conectar();
+        String sql = "SELECT p.* FROM produtos p\n" +
+                     "LEFT JOIN catalogos c ON p.fkCatalogo = c.id\n" +
+                     "WHERE p.nome LIKE ? \n" +
+                     "   OR p.tamanho LIKE ? \n" +
+                     "   OR p.descricao LIKE ? \n" +
+                     "   OR p.categoria LIKE ? \n" +    
+                     "   OR p.quantidade LIKE ? \n" +
+                     "   OR p.valor LIKE ?;";
+        PreparedStatement pstmt;
+        List<Produto> lista = new ArrayList(); 
+        
+        try {
+            pstmt = conn.prepareStatement(sql);
+            String termoFormatado = "%" + termoBusca+"%";
+            
+            for(int i=1; i<=5;i++){
+                pstmt.setString(i, termoFormatado);
+            }
+            String termoValor = "%" + termoBusca.replace(",", "").replace(".", "") + "%";
+            pstmt.setString(6, termoValor);
+            ResultSet resultado = pstmt.executeQuery();
+            
+           while(resultado.next()){
+                int idProd = resultado.getInt("id");
+                String nomeProd = resultado.getString("nome");
+                String tamanhoProd = resultado.getString("tamanho");
+                String descricaoProd = resultado.getString("descricao");
+                String categoriaProd = resultado.getString("categoria");
+                int qtdProd = resultado.getInt("quantidade");
+                float valorProd = resultado.getInt("valor") / 100f; // converte para ter os centavos
+                int catalogoProd = resultado.getInt("fkCatalogo");
+                Produto p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd, catalogoProd);
+                lista.add(p);
+           }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }finally{
+            conn = Conexao.desconectar();
+        }
+        return lista;
+    }
+
+    @Override
+    public List<Produto> buscarProdutoSemCatalogo() {
+        Connection conn = Conexao.conectar();
+        String sql = "SELECT * FROM produtos WHERE fkCatalogo IS NULL OR fkCatalogo = 0;";
+        Statement stmt;
+        
+        List<Produto> saida = new ArrayList();
+        
+        try {
+            stmt = conn.createStatement();
+            ResultSet resultado = stmt.executeQuery(sql);
+            
+            while(resultado.next()){
+                int idProd = resultado.getInt("id");
+                String nomeProd = resultado.getString("nome");
+                String tamanhoProd = resultado.getString("tamanho");
+                String descricaoProd = resultado.getString("descricao");
+                String categoriaProd = resultado.getString("categoria");
+                int qtdProd = resultado.getInt("quantidade");
+                float valorProd = resultado.getFloat("valor")/100f; // converte para ter os centavos
+                int catalogoProd = resultado.getInt("fkCatalogo");
+                Produto p = new Produto(idProd,nomeProd,tamanhoProd,descricaoProd,categoriaProd,qtdProd,valorProd, catalogoProd);
+                saida.add(p);
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }finally{
+            conn = Conexao.desconectar();
+        }
+        return saida;
+    }
 }

@@ -4,8 +4,15 @@
  */
 package edu.udesc.rafaelco.ericof.Visao;
 
+import edu.udesc.rafaelco.ericof.Controlador.CatalogoController;
+import edu.udesc.rafaelco.ericof.Controlador.ManterCatalogoController;
 import edu.udesc.rafaelco.ericof.Controlador.EstoqueController;
+import edu.udesc.rafaelco.ericof.Controlador.ProdutoController;
+import edu.udesc.rafaelco.ericof.dao.CatDAO;
+import edu.udesc.rafaelco.ericof.dao.CatalogoDAO;
+import edu.udesc.rafaelco.ericof.dao.Conexao;
 import edu.udesc.rafaelco.ericof.dao.ProdutoDAO;
+import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.interfaces.IProdutoDAO;
 import java.awt.event.ActionListener;
 
@@ -22,9 +29,11 @@ public class TelaInicial extends javax.swing.JFrame {
      */
     public TelaInicial() {
         initComponents();
+        Conexao.criarBanco();
         BT_Estoque.addActionListener(e -> acaoEstoque());
+        BT_Manter_Catalogo.addActionListener(e -> acaoManterCatalogo());
         BT_Catalogo.addActionListener(e -> acaoCatalogo());
-        
+        setLocationRelativeTo(null);
         setVisible(true);
     }
     
@@ -32,13 +41,29 @@ public class TelaInicial extends javax.swing.JFrame {
         EstoqueView view = new EstoqueView();
         IProdutoDAO dao = new ProdutoDAO();
         
-        EstoqueController controller = new EstoqueController(dao, view);
+        ProdutoController controller = new EstoqueController(dao, view);
         
         controller.ficarVisivel();
     }
     
-    private void acaoCatalogo() {
+    private void acaoManterCatalogo() {
+        ManterCatalogoView visao = new ManterCatalogoView();
+        ICatalogoDAO dao = new CatalogoDAO();
         
+        //precisa de produto pois os produtos serão adicionados ao catalogo
+        ManterCatalogoController controlador = new ManterCatalogoController(visao, dao);
+        controlador.ficarVisivel();
+        
+    }
+    
+    private void acaoCatalogo(){
+        //adicionar ao catalogo vem pra ca
+        CatalogosView visao = new CatalogosView();
+        ICatalogoDAO dao = new CatalogoDAO();
+        
+        
+        CatalogoController controlador = new CatalogoController(visao, dao);
+        controlador.ficarVisivel();
     }
 
     /**
@@ -51,11 +76,14 @@ public class TelaInicial extends javax.swing.JFrame {
     private void initComponents() {
 
         BT_Estoque = new javax.swing.JButton();
+        BT_Manter_Catalogo = new javax.swing.JButton();
         BT_Catalogo = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         BT_Estoque.setText("Estoque");
+
+        BT_Manter_Catalogo.setText("Manter Catalogos");
 
         BT_Catalogo.setText("Catalogo");
 
@@ -65,10 +93,17 @@ public class TelaInicial extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(BT_Estoque, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(BT_Catalogo, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE))
-                .addGap(0, 8, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(BT_Estoque, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(0, 2, Short.MAX_VALUE)
+                                .addComponent(BT_Manter_Catalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(BT_Catalogo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap())))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -76,8 +111,10 @@ public class TelaInicial extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(BT_Estoque)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(BT_Manter_Catalogo)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(BT_Catalogo)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(15, Short.MAX_VALUE))
         );
 
         pack();
@@ -91,6 +128,7 @@ public class TelaInicial extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BT_Catalogo;
     private javax.swing.JButton BT_Estoque;
+    private javax.swing.JButton BT_Manter_Catalogo;
     // End of variables declaration//GEN-END:variables
 
 

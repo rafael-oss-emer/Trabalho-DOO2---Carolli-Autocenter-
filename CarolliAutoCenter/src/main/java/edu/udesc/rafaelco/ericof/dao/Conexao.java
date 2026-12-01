@@ -11,6 +11,7 @@ package edu.udesc.rafaelco.ericof.dao;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class Conexao {
     private static Connection conn = null;
@@ -36,5 +37,54 @@ public class Conexao {
             }
         }
         return null;
+    }
+    
+    private static void criarTabelaProduto() {
+        Connection conn = Conexao.conectar();
+        String sql= "CREATE TABLE IF NOT EXISTS produtos("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nome VARCHAR(100),"
+                + "tamanho VARCHAR(15), "
+                + "descricao VARCHAR(200),"
+                + "categoria VARCHAR(10),"
+                + "quantidade INT,"
+                + "valor INT,"
+                + "fkCatalogo INT,"
+                + "FOREIGN KEY(fkCatalogo) REFERENCES catalogos(id)" //precisa sempre dividir por 100 e multiplicar por 100 quando mexer com valor
+                + ");";
+
+        Statement stmt = null;
+        try{
+            stmt = conn.createStatement();
+            stmt.execute(sql);
+        }catch(Exception ex){
+            ex.printStackTrace();  
+        }finally{
+            conn = Conexao.desconectar();
+        }
+    }
+    
+    private static void criarTabelaCatalogo(){
+        Connection conn = Conexao.conectar();
+        String sql= "CREATE TABLE IF NOT EXISTS catalogos("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "catalogo VARCHAR(10),"
+                + "descricao VARCHAR(200)"
+                + ");";
+
+        Statement stmt = null;
+        try{
+            stmt = conn.createStatement();
+            stmt.execute(sql);
+        }catch(Exception ex){
+            ex.printStackTrace();  
+        }finally{
+            conn = Conexao.desconectar();
+        }
+    }
+    
+    public static void criarBanco(){
+        criarTabelaCatalogo();
+        criarTabelaProduto();
     }
  }
