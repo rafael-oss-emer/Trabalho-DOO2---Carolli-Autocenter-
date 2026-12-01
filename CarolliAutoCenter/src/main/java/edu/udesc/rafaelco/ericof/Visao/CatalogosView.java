@@ -30,6 +30,13 @@ public class CatalogosView extends javax.swing.JFrame {
         btnGerenciar.addActionListener(acao);
     }
     
+    public void addAcaoCancelar(ActionListener acao){
+        btnCancelar.addActionListener(acao);
+    }
+    
+    public void addAcaoPesquisa(ActionListener acao){
+        btnPesquisa.addActionListener(acao);
+    }
     
     //gets
     

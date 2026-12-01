@@ -4,12 +4,14 @@
  */
 package edu.udesc.rafaelco.ericof.Controlador;
 
+import edu.udesc.rafaelco.ericof.Excecao.CatalogoException;
 import edu.udesc.rafaelco.ericof.Visao.CatalogosView;
 import edu.udesc.rafaelco.ericof.Visao.GerenciarCatalogoView;
 import edu.udesc.rafaelco.ericof.Visao.ManterCatalogoView;
 import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.modelo.Catalogo;
 import java.util.Map;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -53,7 +55,7 @@ public class CatalogoController {
         });
     }
     
-    private void gerenciarCatalogo(){
+    private void gerenciarCatalogo() throws CatalogoException{
         int linha = visao.getLinhaSelecionada();
         GerenciarCatalogoView gerenciarVisao = new GerenciarCatalogoView();
         if( linha > 0){
@@ -63,7 +65,35 @@ public class CatalogoController {
             gerenciarControlador.ficarVisivel();
         }else{
            //exceção
+           throw new CatalogoException("Selecione um catalogo para gerenciar!");
         }
+    }
+    
+    private void pesquisa()throws CatalogoException{
+        //resgata o que foi inserido no campo
+        String pesquisa = visao.getPesquisa();
+        //procura no banco
+        Map<Integer,Catalogo> catalogosAchados = dao.buscarGeral(pesquisa);
+        //retorna se encontrar
+        if(catalogosAchados.isEmpty()){
+            //exceção
+            throw new CatalogoException("Nenhum catalogo encontrado ou relacionado ao termo de busca!");
+        }
+        //limpar a tabela
+        visao.limparTabela();
+        
+        //reconstroir
+        catalogosAchados.forEach((id,modelo)->{
+            Object[] tabela = {
+                modelo.getId(),
+                modelo.getCatalogo()
+            };
+            visao.addLinha(tabela);
+        });
+    }
+    
+    private void cancelar(){
+        visao.setVisible(false);
     }
     
     public void ficarVisivel(){
@@ -73,8 +103,23 @@ public class CatalogoController {
     private void ativarAcoes(){
         atualizarCatalogo();
         visao.addAcaoGerenciarCatalogo((e) -> {
-            gerenciarCatalogo();
+            try {
+                gerenciarCatalogo();
+            } catch (CatalogoException ex) {
+                JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
         });
+        visao.addAcaoCancelar((e) -> {
+            cancelar();
+        });
+        visao.addAcaoPesquisa((e) -> {
+            try {
+                pesquisa();
+            } catch (CatalogoException ex) {
+                JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
+        });
+        
     }
     
 }
