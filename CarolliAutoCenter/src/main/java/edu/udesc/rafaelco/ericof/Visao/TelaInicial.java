@@ -9,6 +9,7 @@ import edu.udesc.rafaelco.ericof.Controlador.ManterCatalogoController;
 import edu.udesc.rafaelco.ericof.Controlador.EstoqueController;
 import edu.udesc.rafaelco.ericof.Controlador.ProdutoController;
 import edu.udesc.rafaelco.ericof.dao.CatDAO;
+import edu.udesc.rafaelco.ericof.dao.CatalogoDAO;
 import edu.udesc.rafaelco.ericof.dao.Conexao;
 import edu.udesc.rafaelco.ericof.dao.ProdutoDAO;
 import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
@@ -47,7 +48,7 @@ public class TelaInicial extends javax.swing.JFrame {
     
     private void acaoManterCatalogo() {
         ManterCatalogoView visao = new ManterCatalogoView();
-        ICatalogoDAO dao = new CatDAO();
+        ICatalogoDAO dao = new CatalogoDAO();
         
         //precisa de produto pois os produtos serão adicionados ao catalogo
         ManterCatalogoController controlador = new ManterCatalogoController(visao, dao);
@@ -58,7 +59,7 @@ public class TelaInicial extends javax.swing.JFrame {
     private void acaoCatalogo(){
         //adicionar ao catalogo vem pra ca
         CatalogosView visao = new CatalogosView();
-        ICatalogoDAO dao = new CatDAO();
+        ICatalogoDAO dao = new CatalogoDAO();
         
         
         CatalogoController controlador = new CatalogoController(visao, dao);

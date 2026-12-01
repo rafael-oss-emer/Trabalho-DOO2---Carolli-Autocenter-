@@ -82,6 +82,7 @@ public class CadastrarCatalogoController {
         JOptionPane.showMessageDialog(null, ex.getMessage());
     }
 }
+   
     private void cancelarCadastro(){
         visao.limparCampos();
         visao.setVisible(false);

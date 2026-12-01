@@ -14,12 +14,10 @@ public class Catalogo{
     private int id;
     private String catalogo;
     private String descricao;
-    private static int geradorCodigo = 1;
     
     public Catalogo(String catalogo, String descricao){
         this.catalogo = catalogo;
         this.descricao = descricao;
-        this.id = geradorCodigo++;
     }
     
     public Catalogo(int id, String catalogo, String descricao){

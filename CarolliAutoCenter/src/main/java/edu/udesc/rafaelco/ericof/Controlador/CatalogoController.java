@@ -24,6 +24,7 @@ public class CatalogoController {
         this.visao = visao;
         this.dao = dao;
         ativarAcoes();
+        atualizarCatalogo();
     }
 
     public CatalogoController(CatalogosView visao, Catalogo modelo, ICatalogoDAO dao) {
@@ -31,6 +32,7 @@ public class CatalogoController {
         this.modelo = modelo;
         this.dao = dao;
         ativarAcoes();
+        atualizarCatalogo();
     }
    
     

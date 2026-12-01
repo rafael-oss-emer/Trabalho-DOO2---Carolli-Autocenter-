@@ -77,6 +77,10 @@ public class GerenciarCatalogoController {
     }
     }
     
+    private void cancelar(){
+        visao.setVisible(false);
+    }
+    
     //auxiliares
     private void atualizarComboboxCatalogo(){
         //recuperar os catalogo
@@ -214,6 +218,9 @@ public class GerenciarCatalogoController {
             } catch (CatalogoException ex) {
                 JOptionPane.showMessageDialog(null, ex.getMessage());
             }
+        });
+        visao.addCancelar((e) -> {
+            cancelar();
         });
     }
     
