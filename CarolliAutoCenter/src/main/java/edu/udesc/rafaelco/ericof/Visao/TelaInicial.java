@@ -50,10 +50,8 @@ public class TelaInicial extends javax.swing.JFrame {
         ManterCatalogoView visao = new ManterCatalogoView();
         ICatalogoDAO dao = new CatalogoDAO();
         
-        //precisa de produto pois os produtos serão adicionados ao catalogo
         ManterCatalogoController controlador = new ManterCatalogoController(visao, dao);
         controlador.ficarVisivel();
-        
     }
     
     private void acaoCatalogo(){

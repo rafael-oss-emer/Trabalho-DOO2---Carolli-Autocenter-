@@ -56,15 +56,14 @@ public class CatalogoDAO implements ICatalogoDAO {
                     return false;
                 }
             } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(null, "Problema ao cadastrar catalogo no banco de dados!");
-                return false;
+                throw new CatalogoException("Problema ao cadastrar catalogo no banco de dados!");
             }finally{
                 try {
                        if(pstmt != null)
                            pstmt.close();
                        
                     } catch (SQLException e) {
-                        JOptionPane.showMessageDialog(null, "Problema fechar conexao com banco!");
+                        throw new CatalogoException("Problema ao fechar conexao com banco!");
                     }
                     Conexao.desconectar();
                     }

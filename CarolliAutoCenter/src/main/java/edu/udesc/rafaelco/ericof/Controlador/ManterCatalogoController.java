@@ -5,7 +5,7 @@
 package edu.udesc.rafaelco.ericof.Controlador;
 
 import edu.udesc.rafaelco.ericof.Excecao.CatalogoException;
-import edu.udesc.rafaelco.ericof.Visao.CriarCatalogoView;
+import edu.udesc.rafaelco.ericof.Visao.CadastrarCatalogoView;
 import edu.udesc.rafaelco.ericof.Visao.ManterCatalogoView;
 import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.modelo.Catalogo;
@@ -59,8 +59,8 @@ public class ManterCatalogoController {
     
     private void cadastrarCatalogo(){
         
-        //isso tudo pra um novo controller
-        CriarCatalogoView visaoCadastrar = new CriarCatalogoView();
+        //instancia um novo controller pois tem tela nova
+        CadastrarCatalogoView visaoCadastrar = new CadastrarCatalogoView();
         CadastrarCatalogoController cadastro = new CadastrarCatalogoController(visaoCadastrar, dao,false);
         cadastro.ficarVisivel();
     }
@@ -74,7 +74,7 @@ public class ManterCatalogoController {
             modelo = dao.buscar(linha);
             
             //instancia a tela de criar catalogo com as informações e passa ehEditar por conta da ação do botão 
-            CriarCatalogoView visaoCadastrar = new CriarCatalogoView();
+            CadastrarCatalogoView visaoCadastrar = new CadastrarCatalogoView();
             CadastrarCatalogoController cadastro = new CadastrarCatalogoController(visaoCadastrar,modelo, dao,true);
             cadastro.ficarVisivel();
         }else{

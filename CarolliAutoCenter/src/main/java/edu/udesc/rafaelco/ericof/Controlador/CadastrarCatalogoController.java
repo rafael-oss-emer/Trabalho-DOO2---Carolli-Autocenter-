@@ -5,7 +5,7 @@
 package edu.udesc.rafaelco.ericof.Controlador;
 
 import edu.udesc.rafaelco.ericof.Excecao.CatalogoException;
-import edu.udesc.rafaelco.ericof.Visao.CriarCatalogoView;
+import edu.udesc.rafaelco.ericof.Visao.CadastrarCatalogoView;
 import edu.udesc.rafaelco.ericof.interfaces.ICatalogoDAO;
 import edu.udesc.rafaelco.ericof.modelo.Catalogo;
 import javax.swing.JOptionPane;
@@ -15,28 +15,26 @@ import javax.swing.JOptionPane;
  * @author ossem
  */
 public class CadastrarCatalogoController {
-    private CriarCatalogoView visao;
+    private CadastrarCatalogoView visao;
     private ICatalogoDAO dao;
     private Catalogo modelo;
     private boolean ehEditar;
 
-    public CadastrarCatalogoController(CriarCatalogoView visao, ICatalogoDAO dao,boolean ehEditar) {
+    public CadastrarCatalogoController(CadastrarCatalogoView visao, ICatalogoDAO dao,boolean ehEditar) {
         this.visao = visao;
         this.dao = dao;
         this.ehEditar = ehEditar;
+        dadosEdicao();
         ativarAcoes();
     }
     
-    public CadastrarCatalogoController(CriarCatalogoView visao, Catalogo modelo, ICatalogoDAO dao, boolean ehEditar) {
+    public CadastrarCatalogoController(CadastrarCatalogoView visao, Catalogo modelo, ICatalogoDAO dao, boolean ehEditar) {
         this.visao = visao;
         this.dao = dao;
         this.modelo = modelo;
         this.ehEditar = ehEditar;
         
-        if(ehEditar){
-            visao.setCatalogo(modelo.getCatalogo());
-            visao.setDescricao(modelo.getDescricao());
-        }
+        dadosEdicao();
         ativarAcoes();
     }
     
@@ -53,15 +51,20 @@ public class CadastrarCatalogoController {
             
             // mandar pro banco
             dao.cadastrarCatalogo(modelo);
-            JOptionPane.showMessageDialog(null, "Catalogo cadastrado com sucesso!");
-            visao.limparCampos();
-            visao.setVisible(false);
+            
         }catch(CatalogoException ex){
             JOptionPane.showMessageDialog(null, ex.getMessage());
         }
     }
     
-    private void editarCatalogo() {
+    private void dadosEdicao(){
+        if(this.ehEditar){
+            visao.setCatalogo(modelo.getCatalogo());
+            visao.setDescricao(modelo.getDescricao());
+        }
+    }
+    
+    private void editarCatalogo(){
     String catalogoRec = visao.getCatalogo();
     String descricaoRec = visao.getDescricao();
     
@@ -73,10 +76,9 @@ public class CadastrarCatalogoController {
         dao.editarCatalogo(this.modelo, catalogoNovo);
         
         this.modelo = catalogoNovo; 
-        
         JOptionPane.showMessageDialog(null, "Catalogo editado com sucesso!");
         visao.limparCampos();
-        visao.setVisible(false); 
+        visao.setVisible(false);
         
     } catch (CatalogoException ex) {
         JOptionPane.showMessageDialog(null, ex.getMessage());
@@ -91,10 +93,9 @@ public class CadastrarCatalogoController {
     private void ativarAcoes(){
         visao.addAcaoCadastrarCatalogo((e) -> {
             if(ehEditar){
-                editarCatalogo();
-                
+               editarCatalogo();
             }else{
-                cadastrarCatalogo();
+               cadastrarCatalogo();
             }
         });
         visao.addCancelar((e) -> {

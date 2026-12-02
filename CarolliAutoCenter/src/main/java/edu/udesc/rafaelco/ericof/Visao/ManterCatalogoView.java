@@ -25,8 +25,6 @@ public class ManterCatalogoView extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }
     
-    
-    
     //ações
     public void addCadastrarCatalogo(ActionListener acao){
         btnCadastrarNovoCatalogo.addActionListener(acao);

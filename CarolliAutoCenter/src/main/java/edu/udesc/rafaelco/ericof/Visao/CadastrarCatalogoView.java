@@ -10,14 +10,14 @@ import java.awt.event.ActionListener;
  *
  * @author ossem
  */
-public class CriarCatalogoView extends javax.swing.JFrame {
+public class CadastrarCatalogoView extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CriarCatalogoView.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastrarCatalogoView.class.getName());
 
     /**
      * Creates new form CriarCatalogoVisao
      */
-    public CriarCatalogoView() {
+    public CadastrarCatalogoView() {
         initComponents();
         setLocationRelativeTo(null);
     }
